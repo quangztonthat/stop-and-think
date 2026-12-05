@@ -329,8 +329,10 @@ function ten(e){var p=e.diem.map(function(q){return [n(q[0]),n(q[1])]}),m=mauTok
  /* v1.3.12: day = 0 (vd an theo buoc dan dat) thi khong ve ca dau mui ten */
  if(w<=0)return '<g data-k="ten"></g>';
  var d='M'+p.map(function(q){return q[0]+' '+q[1]}).join(' L'),a=p[p.length-2],b=p[p.length-1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),L=11;
+ /* v1.7.3: mui:false = duong do thi / duong cung cau / duong tham chieu - chi ve net, khong dau mui ten (6 nguoi soan bao 02-12-2026: duong cong luon bi gan dau mui) */
+ var khongMui=e.mui===false||e.mui===0||e.mui==='khong';
  var p1=[b[0]-L*Math.cos(an-0.45),b[1]-L*Math.sin(an-0.45)],p2=[b[0]-L*Math.cos(an+0.45),b[1]-L*Math.sin(an+0.45)],chay=e.chay!==undefined&&dung(BT(e.chay,E));
- var g='<g data-k="ten" class="'+cls(e)+'"><path d="'+d+'" style="fill:none;stroke:'+c+'" stroke-width="'+w+'"'+(chay?' class="flowdash"':gach(m))+'/><path d="M'+b[0]+' '+b[1]+' L'+p1[0]+' '+p1[1]+' L'+p2[0]+' '+p2[1]+' Z" style="fill:'+c+'"/>';
+ var g='<g data-k="ten" class="'+cls(e)+'"><path d="'+d+'" style="fill:none;stroke:'+c+'" stroke-width="'+w+'"'+(chay?' class="flowdash"':gach(m))+'/>'+(khongMui?'':'<path d="M'+b[0]+' '+b[1]+' L'+p1[0]+' '+p1[1]+' L'+p2[0]+' '+p2[1]+' Z" style="fill:'+c+'"/>');
  if(e.nhan)g+=txt(n(e.nx),n(e.ny),tx(e.nhan),{fs:15,fw:700,fill:vm(m,'chu'),anc:e.canh==='trai'?'start':e.canh==='phai'?'end':'middle'});return g+'</g>'}
 /* v1.7.1: net:"lien" = net chi ve LIEN (mac dinh van net dut nhu cu de trang cu khong doi) */
 function chuThich(e){var m=mauTok(e.mau,'accent'),x=n(e.x),y=n(e.y),g='<g data-k="chu_thich" class="'+cls(e)+'">';
