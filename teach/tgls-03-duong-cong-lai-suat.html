@@ -154,7 +154,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size
 .nghebar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .nghebar button{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:16px;padding:4px 12px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .nghebar button.chinh{background:#fff;color:#2E2E38;border-color:#fff}
-.nghebar .nhan{font-size:15px;font-weight:600;flex:1 1 220px;min-width:0}
+.nghebar .nhan{font-size:15px;font-weight:600;flex:1 1 220px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* v1.7.5: tên mục dài làm thanh nghe cao thêm 16 px (57 → 73,5 ở 1600 px) và đẩy khối dẫn dắt ra khỏi màn hình — giữ một dòng */
 .nghebar .gio{font-size:14px;opacity:.85}
 .nghebar label{font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .nghebar #ngNN span{padding:0 6px;border-radius:10px;opacity:.7}.nghebar #ngNN span.on{background:#fff;color:#2E2E38;opacity:1}
@@ -226,6 +226,14 @@ body.co-lg .lg{display:block}
 /* v1.4.1 laptop 14 inch (1200-1439 px): hai cot ben hep lai de phan giua du cho hinh + buoc dan dat vua mot man hinh */
 @media(min-width:1200px) and (max-width:1439px){
  body.co-lg .khungtrang{grid-template-columns:220px minmax(0,1fr) 300px}.khungtrang{grid-template-columns:220px minmax(0,1fr)}}
+/* v1.7.5 (Quang 06-12-2026 "xem hiển thị trên laptop, sao cho tốt nhất"): màn 1200-1599 px đang mở lời giảng thì ba cột ép phần giữa,
+   hình thu còn 0,64-0,83 (chữ trên hình 9-11,6 px). Mở lời giảng ⇒ mục lục rời khỏi cột trái, mở bằng nút "Mục lục" trên thanh đầu
+   (như iPad); phần giữa lấy lại chỗ, hình về gần cỡ thiết kế. Từ 1600 px đủ chỗ cho cả ba cột. */
+@media(min-width:1200px) and (max-width:1599px){
+ body.co-lg .khungtrang{grid-template-columns:minmax(0,1fr) 340px}
+ body.co-lg .ml{display:none}
+ body.co-lg .mlbtn{display:inline-block}
+ body.co-lg .ml.mo{display:block;position:fixed;z-index:30;top:48px;left:0;bottom:0;width:320px;max-height:none;overflow:auto;background:var(--bg);padding:16px;box-shadow:4px 0 18px rgba(0,0,0,.25)}}
 </style>
 </head>
 <body>
@@ -1132,7 +1140,10 @@ if(D.am||D.am_vi){(function(){var bar=document.createElement('div');bar.classNam
  if(HAI){veNN();$('ngNN').addEventListener('click',function(){var dang=!au.paused||!!CHO;huyCho();au.pause();NG=NG==='vi'?'en':'vi';
   try{localStorage.setItem('ngonngu',NG)}catch(e){}au.src=AM()[cur];au.playbackRate=TOC[ti];lgMuc=-1;veLG(cur);toLG();
   if(dang){var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}veNN();nhan()})}
- NGHE={au:au,chon:chon,cho:function(){return !!CHO},nghiMuc:NGHI_MUC,ngon:function(){return NG},cur:function(){return cur},dangPhat:function(){return !au.paused},toLG:toLG,lgHien:lgHien};window.__trangNghe=NGHE;nhan()})()}
+ /* v1.7.5 (Quang 06-12-2026 "xem hiển thị trên laptop, sao cho tốt nhất"): đang DỪNG mà người học cuộn sang mục khác thì cột lời giảng
+    và thanh nghe theo mục đang xem (trước: cột đứng yên ở mục 1 trong khi mục lục tô mục 3); bấm Nghe là nghe mục đang xem */
+ function xem(i){if(!au.paused||CHO||i<0||i>=D.muc.length||i===cur)return;cur=i;au.src=AM()[i];au.playbackRate=TOC[ti];veLG(i);toLG();nhan()}
+ NGHE={au:au,chon:chon,xem:xem,cho:function(){return !!CHO},nghiMuc:NGHI_MUC,ngon:function(){return NG},cur:function(){return cur},dangPhat:function(){return !au.paused},toLG:toLG,lgHien:lgHien};window.__trangNghe=NGHE;nhan()})()}
 
 /* ===== Muc luc ben trai ===== */
 (function(){var ml=$('mucluc'),ds=[];
@@ -1146,7 +1157,8 @@ if(D.am||D.am_vi){(function(){var bar=document.createElement('div');bar.classNam
  btn.addEventListener('click',function(){var mo=ml.classList.toggle('mo');btn.setAttribute('aria-expanded',mo?'true':'false')});
  ml.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;dong();var m=/^#muc-(\d+)$/.exec(a.getAttribute('href'));if(m&&NGHE&&NGHE.dangPhat())NGHE.chon(+m[1]-1,true)});
  function to(){var y=window.scrollY+120,cur=ds[0];ds.forEach(function(d){if(d.el&&d.el.getBoundingClientRect().top+window.scrollY<=y)cur=d});
-  ds.forEach(function(d){d.a.classList.toggle('dang',d===cur)})}
+  ds.forEach(function(d){d.a.classList.toggle('dang',d===cur)});
+  var mx=/^muc-(\d+)$/.exec(cur&&cur.el?cur.el.id:'');if(mx&&NGHE&&NGHE.xem)NGHE.xem(+mx[1]-1)}
  window.addEventListener('scroll',to,{passive:true});to()})();
 
 var root=document.documentElement;try{var th=localStorage.getItem('thm');if(th)root.setAttribute('data-theme',th);else if(matchMedia('(prefers-color-scheme: dark)').matches)root.setAttribute('data-theme','dark')}catch(e){}

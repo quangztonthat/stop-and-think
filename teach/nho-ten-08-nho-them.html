@@ -104,10 +104,13 @@ input[type=range]{width:100%;height:28px;accent-color:var(--accent-line)}
 .tile b{display:block;font-size:calc(30px*var(--kk,1));line-height:1.1}
 .tile span{font-size:calc(15px*var(--kk,1));color:var(--muted)}
 .flowdash{stroke-dasharray:10 8;animation:dash 1.2s linear infinite}
+/* v1.7.4: ten co 'chay' = net LIEN + mot cham chay doc net (Quang 16-11-2026: khong dung net dut) */
+.flowdot{offset-rotate:0deg;animation:flowdot 1.6s linear infinite}
+@keyframes flowdot{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes dash{to{stroke-dashoffset:-36}}
 svg .dim{opacity:.28;transition:opacity .3s}
 svg .hot{transition:opacity .3s}
-@media (prefers-reduced-motion:reduce){.flowdash{animation:none}}
+@media (prefers-reduced-motion:reduce){.flowdash{animation:none}.flowdot{animation:none;offset-distance:100%}}
 .recap{background:#2E2E38;color:#fff;border-radius:10px;padding:16px 18px;margin:8px 0 6px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:calc(18px*var(--kk,1))}
 .sum .b{border-radius:8px;padding:10px 14px;font-weight:700;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
@@ -151,7 +154,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size
 .nghebar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .nghebar button{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:16px;padding:4px 12px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .nghebar button.chinh{background:#fff;color:#2E2E38;border-color:#fff}
-.nghebar .nhan{font-size:15px;font-weight:600;flex:1 1 220px;min-width:0}
+.nghebar .nhan{font-size:15px;font-weight:600;flex:1 1 220px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* v1.7.5: tên mục dài làm thanh nghe cao thêm 16 px (57 → 73,5 ở 1600 px) và đẩy khối dẫn dắt ra khỏi màn hình — giữ một dòng */
 .nghebar .gio{font-size:14px;opacity:.85}
 .nghebar label{font-size:14px;display:inline-flex;align-items:center;gap:6px}
 .nghebar #ngNN span{padding:0 6px;border-radius:10px;opacity:.7}.nghebar #ngNN span.on{background:#fff;color:#2E2E38;opacity:1}
@@ -223,6 +226,14 @@ body.co-lg .lg{display:block}
 /* v1.4.1 laptop 14 inch (1200-1439 px): hai cot ben hep lai de phan giua du cho hinh + buoc dan dat vua mot man hinh */
 @media(min-width:1200px) and (max-width:1439px){
  body.co-lg .khungtrang{grid-template-columns:220px minmax(0,1fr) 300px}.khungtrang{grid-template-columns:220px minmax(0,1fr)}}
+/* v1.7.5 (Quang 06-12-2026 "xem hiển thị trên laptop, sao cho tốt nhất"): màn 1200-1599 px đang mở lời giảng thì ba cột ép phần giữa,
+   hình thu còn 0,64-0,83 (chữ trên hình 9-11,6 px). Mở lời giảng ⇒ mục lục rời khỏi cột trái, mở bằng nút "Mục lục" trên thanh đầu
+   (như iPad); phần giữa lấy lại chỗ, hình về gần cỡ thiết kế. Từ 1600 px đủ chỗ cho cả ba cột. */
+@media(min-width:1200px) and (max-width:1599px){
+ body.co-lg .khungtrang{grid-template-columns:minmax(0,1fr) 340px}
+ body.co-lg .ml{display:none}
+ body.co-lg .mlbtn{display:inline-block}
+ body.co-lg .ml.mo{display:block;position:fixed;z-index:30;top:48px;left:0;bottom:0;width:320px;max-height:none;overflow:auto;background:var(--bg);padding:16px;box-shadow:4px 0 18px rgba(0,0,0,.25)}}
 </style>
 </head>
 <body>
@@ -314,7 +325,9 @@ var ICON={
 function icon(e,ox,oy){var t=tx(e.ten);if(!ICON[t])throw new Error('biểu tượng lạ: '+t);var s=e.co||1,c=e.mau?vm(mauTok(e.mau),'line'):'var(--ink)';
  return '<g transform="translate('+(ox+n(e.x||0))+','+(oy+n(e.y||0))+') scale('+s+')" style="fill:none;stroke:'+c+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[t]+'</g>'}
 
-function khung(e){var x=n(e.x),y=n(e.y),w=n(e.w),h=n(e.h),m=mauTok(e.mau,'navy'),k=e.kieu||'nhat',dong=(e.dong||[]).map(tx);
+function khung(e){var x=n(e.x),y=n(e.y),w=n(e.w),h=n(e.h),m=mauTok(e.mau,'navy'),k=tx(e.kieu||'nhat'),dong=(e.dong||[]).map(tx);
+ /* v1.7.4: kieu nhan bieu thuc, vd "{v>5?'dac':'nhat'}" - khung doi kieu theo bien */
+ if(['nhat','dac','nen','trang'].indexOf(k)<0)throw new Error('kiểu khung lạ: '+k);
  var fill=k==='dac'?vm(m,'dac'):k==='nhat'?vm(m,'nhat'):k==='nen'?'var(--panel)':'var(--bg)',stroke=k==='dac'?vm(m,'dac'):vm(m,'line');
  var g='<g data-k="khung" class="'+cls(e)+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(e.rx===undefined?10:e.rx)+'" style="fill:'+fill+';stroke:'+stroke+'" stroke-width="'+(e.net||2)+'"'+(k==='dac'?'':gach(m))+'/>';
  if(e.icon)g+=icon(e.icon,x,y);
@@ -329,8 +342,10 @@ function ten(e){var p=e.diem.map(function(q){return [n(q[0]),n(q[1])]}),m=mauTok
  /* v1.3.12: day = 0 (vd an theo buoc dan dat) thi khong ve ca dau mui ten */
  if(w<=0)return '<g data-k="ten"></g>';
  var d='M'+p.map(function(q){return q[0]+' '+q[1]}).join(' L'),a=p[p.length-2],b=p[p.length-1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),L=11;
+ /* v1.7.3: mui:false = duong do thi / duong cung cau / duong tham chieu - chi ve net, khong dau mui ten (6 nguoi soan bao 02-12-2026: duong cong luon bi gan dau mui) */
+ var khongMui=e.mui===false||e.mui===0||e.mui==='khong';
  var p1=[b[0]-L*Math.cos(an-0.45),b[1]-L*Math.sin(an-0.45)],p2=[b[0]-L*Math.cos(an+0.45),b[1]-L*Math.sin(an+0.45)],chay=e.chay!==undefined&&dung(BT(e.chay,E));
- var g='<g data-k="ten" class="'+cls(e)+'"><path d="'+d+'" style="fill:none;stroke:'+c+'" stroke-width="'+w+'"'+(chay?' class="flowdash"':gach(m))+'/><path d="M'+b[0]+' '+b[1]+' L'+p1[0]+' '+p1[1]+' L'+p2[0]+' '+p2[1]+' Z" style="fill:'+c+'"/>';
+ var g='<g data-k="ten" class="'+cls(e)+'"><path d="'+d+'" style="fill:none;stroke:'+c+'" stroke-width="'+w+'"'+gach(m)+'/>'+(chay?'<circle r="4.5" class="flowdot" style="fill:'+c+';offset-path:path(\''+d+'\')"/>':'')+(khongMui?'':'<path d="M'+b[0]+' '+b[1]+' L'+p1[0]+' '+p1[1]+' L'+p2[0]+' '+p2[1]+' Z" style="fill:'+c+'"/>');
  if(e.nhan)g+=txt(n(e.nx),n(e.ny),tx(e.nhan),{fs:15,fw:700,fill:vm(m,'chu'),anc:e.canh==='trai'?'start':e.canh==='phai'?'end':'middle'});return g+'</g>'}
 /* v1.7.1: net:"lien" = net chi ve LIEN (mac dinh van net dut nhu cu de trang cu khong doi) */
 function chuThich(e){var m=mauTok(e.mau,'accent'),x=n(e.x),y=n(e.y),g='<g data-k="chu_thich" class="'+cls(e)+'">';
@@ -347,9 +362,12 @@ function can(e){var ox=n(e.x||0),oy=n(e.y||0),tr=n(e.trai),ph=n(e.phai),mx=n(e.m
  g+='<line x1="'+lx+'" y1="'+ly+'" x2="'+rx+'" y2="'+ry+'" style="stroke:var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:var(--ink)"/>';
  function dia(x,y,lbl,val,m,sub){return '<line x1="'+x+'" y1="'+y+'" x2="'+(x-46)+'" y2="'+(y+64)+'" style="stroke:var(--muted)" stroke-width="2"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+46)+'" y2="'+(y+64)+'" style="stroke:var(--muted)" stroke-width="2"/>'+
   '<path d="M'+(x-70)+' '+(y+64)+' Q '+x+' '+(y+100)+' '+(x+70)+' '+(y+64)+' Z" style="fill:var(--muted)"/><g data-k="khung"><rect x="'+(x-50)+'" y="'+(y+24)+'" width="100" height="40" rx="7" style="fill:'+vm(m,'dac')+'"/>'+
-  txt(x,y+52,fmt(val),{fs:22,fw:700,fill:'var(--tren-dac)'})+'</g>'+txt(x,y+120,lbl,{fs:16,fw:700})+(sub?txt(x,y+140,sub,{fs:13.5,fill:'var(--muted)'}):'')}
+  txt(x,y+52,fmt(val)+(e.don_vi?tx(e.don_vi):''),{fs:22,fw:700,fill:'var(--tren-dac)'})+'</g>'+txt(x,y+120,lbl,{fs:16,fw:700})+(sub?txt(x,y+140,sub,{fs:13.5,fill:'var(--muted)'}):'')}
  g+=dia(lx,ly,tx(e.nhan_trai),tr,mauTok(e.mau_trai,'navy'),e.phu_trai?tx(e.phu_trai):'')+dia(rx,ry,tx(e.nhan_phai),ph,mauTok(e.mau_phai,'xam'),e.phu_phai?tx(e.phu_phai):'');
- var mt=mauTok(e.mau_tren,'navy');g+='<g data-k="khung"><rect x="'+(cx-140)+'" y="'+(oy+8)+'" width="280" height="38" rx="19" style="fill:'+vm(mt,'dac')+'"/>'+txt(cx,oy+34,tx(e.chu_tren),{fs:19,fw:700,fill:'var(--tren-dac)'})+'</g>';
+ /* v1.7.4: khong khai chu_tren thi khong ve dai chu (truoc in chu 'undefined') */
+ if(e.chu_tren!==undefined){var mt=mauTok(e.mau_tren,'navy');g+='<g data-k="khung"><rect x="'+(cx-140)+'" y="'+(oy+8)+'" width="280" height="38" rx="19" style="fill:'+vm(mt,'dac')+'"/>'+txt(cx,oy+34,tx(e.chu_tren),{fs:19,fw:700,fill:'var(--tren-dac)'})+'</g>';}
+ /* v1.7.4: don_vi = chu dat sau so tren dia (vd %). Long vao hinh lon: dat x, y (goc tren trai, khung 600 x 330) trong hinh rong tu 600;
+    KHONG co thu nho - chu tren can se duoi 11 px o iPad (cua T10) */
  return g+'</g>'}
 function dongTien(e){var m=mauTok(e.mau,'use'),col=vm(m,'dac'),r=n(e.r),mx=n(e.mx||12),x0=n(e.x0||70),dx=n(e.dx||125),cy=n(e.cy||150),g='<g data-k="dong_tien">',nom=0,tot=0;
  g+='<circle cx="22" cy="18" r="9" style="fill:none;stroke:var(--muted)" stroke-width="2" stroke-dasharray="4 3"/>'+txt(38,23,'tiền dự kiến',{fs:14.5,anc:'start',fill:'var(--muted)'});
@@ -777,7 +795,26 @@ function vat(e){var t=String(tx(e.ten)),co=e.co===undefined?64:n(e.co),m=e.mau?m
  if(co<=0)return '<g data-k="vat"></g>';
  return '<g data-k="vat" data-ten="'+esc(t)+'" class="'+cls(e)+'" transform="translate('+n(e.x)+' '+n(e.y)+')'+(xo?' rotate('+xo+' '+co/2+' '+co/2+')':'')+' scale('+co/64+')">'+vatVe(t,m,co)+'</g>'}
 
-var VE={vat:vat,mat:mat,dang:dang,ngang:ngang,thoai:thoai,quan:quan,mo_phong:moPhong,khung:khung,thoi:thoi,ten:ten,chu_thich:chuThich,cum:cum,chu:chu,can:can,dong_tien:dongTien,binh:binh,ong:ong,icon:function(e){return '<g data-k="icon" class="'+cls(e)+'">'+icon(e,0,0)+'</g>'}};
+
+/* v1.7.4: vung = to mot vung (da giac) - vd vung giua hai duong; dat TRUOC cac duong de net nam tren. do_mo: 0,1-0,6 */
+function vung(e){var m=mauTok(e.mau,'accent'),op=e.do_mo===undefined?0.2:n(e.do_mo),p=(e.diem||[]).map(function(q){return n(q[0])+','+n(q[1])}).join(' ');
+ return '<g data-k="vung" class="'+cls(e)+'"><polygon points="'+p+'" style="fill:'+vm(m,'dac')+';fill-opacity:'+op+';stroke:none"/></g>'}
+/* v1.7.4: truc = hai truc do thi co vach chia va so tu dong. Khung ve: x y w h (goc tren trai, rong, cao).
+   x_min x_max x_buoc / y_min y_max y_buoc: khoang va buoc chia · x_dv y_dv: chu sau so (vd %) · x_le y_le: so le
+   x_chu: danh sach chu thay cho so o truc ngang · x_nhan y_nhan: ten truc · luoi: true = ve vach ngang mo.
+   Toa do mot diem du lieu: X = x + (gia tri - x_min) / (x_max - x_min) * w ; Y = y + h - (gia tri - y_min) / (y_max - y_min) * h */
+function truc(e){var x=n(e.x),y=n(e.y),w=n(e.w),h=n(e.h),x0=n(e.x_min),x1=n(e.x_max),xb=n(e.x_buoc),y0=n(e.y_min),y1=n(e.y_max),yb=n(e.y_buoc);
+ var xdv=e.x_dv?tx(e.x_dv):'',ydv=e.y_dv?tx(e.y_dv):'',xl=e.x_le===undefined?null:n(e.x_le),yl=e.y_le===undefined?null:n(e.y_le),xc=e.x_chu||null;
+ var g='<g data-k="truc" class="'+cls(e)+'">',st='style="stroke:var(--muted)"',i,v,p,k=0;
+ if(e.luoi){for(v=y0+yb;v<=y1+1e-9;v+=yb){p=y+h-(v-y0)/(y1-y0)*h;g+='<line x1="'+x+'" y1="'+p+'" x2="'+(x+w)+'" y2="'+p+'" style="stroke:var(--line)" stroke-width="1"/>'}}
+ g+='<line x1="'+x+'" y1="'+(y+h)+'" x2="'+(x+w+16)+'" y2="'+(y+h)+'" '+st+' stroke-width="1.6"/><path d="M'+(x+w+16)+' '+(y+h)+' l-9 -4.5 l0 9 Z" style="fill:var(--muted)"/>';
+ g+='<line x1="'+x+'" y1="'+(y+h)+'" x2="'+x+'" y2="'+(y-16)+'" '+st+' stroke-width="1.6"/><path d="M'+x+' '+(y-16)+' l-4.5 9 l9 0 Z" style="fill:var(--muted)"/>';
+ for(v=y0;v<=y1+1e-9;v+=yb){p=y+h-(v-y0)/(y1-y0)*h;g+='<line x1="'+(x-5)+'" y1="'+p+'" x2="'+x+'" y2="'+p+'" '+st+' stroke-width="1.4"/>'+txt(x-9,p+4.5,fmt(v,yl)+ydv,{fs:13,anc:'end',fill:'var(--muted)'})}
+ for(v=x0;v<=x1+1e-9;v+=xb,k++){p=x+(v-x0)/(x1-x0)*w;g+='<line x1="'+p+'" y1="'+(y+h)+'" x2="'+p+'" y2="'+(y+h+5)+'" '+st+' stroke-width="1.4"/>'+txt(p,y+h+20,xc?tx(xc[k]===undefined?'':xc[k]):fmt(v,xl)+xdv,{fs:13,fill:'var(--muted)'})}
+ if(e.y_nhan)g+=txt(x+8,y-6,tx(e.y_nhan),{fs:13.5,fw:700,anc:'start',fill:'var(--muted)'});
+ if(e.x_nhan)g+=txt(x+w,y+h+40,tx(e.x_nhan),{fs:13.5,fw:700,anc:'end',fill:'var(--muted)'});
+ return g+'</g>'}
+var VE={vung:vung,truc:truc,vat:vat,mat:mat,dang:dang,ngang:ngang,thoai:thoai,quan:quan,mo_phong:moPhong,khung:khung,thoi:thoi,ten:ten,chu_thich:chuThich,cum:cum,chu:chu,can:can,dong_tien:dongTien,binh:binh,ong:ong,icon:function(e){return '<g data-k="icon" class="'+cls(e)+'">'+icon(e,0,0)+'</g>'}};
 
 /* ===== dung trang ===== */
 var HINH=[],DK=[];
@@ -1103,7 +1140,10 @@ if(D.am||D.am_vi){(function(){var bar=document.createElement('div');bar.classNam
  if(HAI){veNN();$('ngNN').addEventListener('click',function(){var dang=!au.paused||!!CHO;huyCho();au.pause();NG=NG==='vi'?'en':'vi';
   try{localStorage.setItem('ngonngu',NG)}catch(e){}au.src=AM()[cur];au.playbackRate=TOC[ti];lgMuc=-1;veLG(cur);toLG();
   if(dang){var pr=au.play();if(pr&&pr.catch)pr.catch(function(){})}veNN();nhan()})}
- NGHE={au:au,chon:chon,cho:function(){return !!CHO},nghiMuc:NGHI_MUC,ngon:function(){return NG},cur:function(){return cur},dangPhat:function(){return !au.paused},toLG:toLG,lgHien:lgHien};window.__trangNghe=NGHE;nhan()})()}
+ /* v1.7.5 (Quang 06-12-2026 "xem hiển thị trên laptop, sao cho tốt nhất"): đang DỪNG mà người học cuộn sang mục khác thì cột lời giảng
+    và thanh nghe theo mục đang xem (trước: cột đứng yên ở mục 1 trong khi mục lục tô mục 3); bấm Nghe là nghe mục đang xem */
+ function xem(i){if(!au.paused||CHO||i<0||i>=D.muc.length||i===cur)return;cur=i;au.src=AM()[i];au.playbackRate=TOC[ti];veLG(i);toLG();nhan()}
+ NGHE={au:au,chon:chon,xem:xem,cho:function(){return !!CHO},nghiMuc:NGHI_MUC,ngon:function(){return NG},cur:function(){return cur},dangPhat:function(){return !au.paused},toLG:toLG,lgHien:lgHien};window.__trangNghe=NGHE;nhan()})()}
 
 /* ===== Muc luc ben trai ===== */
 (function(){var ml=$('mucluc'),ds=[];
@@ -1117,7 +1157,8 @@ if(D.am||D.am_vi){(function(){var bar=document.createElement('div');bar.classNam
  btn.addEventListener('click',function(){var mo=ml.classList.toggle('mo');btn.setAttribute('aria-expanded',mo?'true':'false')});
  ml.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;dong();var m=/^#muc-(\d+)$/.exec(a.getAttribute('href'));if(m&&NGHE&&NGHE.dangPhat())NGHE.chon(+m[1]-1,true)});
  function to(){var y=window.scrollY+120,cur=ds[0];ds.forEach(function(d){if(d.el&&d.el.getBoundingClientRect().top+window.scrollY<=y)cur=d});
-  ds.forEach(function(d){d.a.classList.toggle('dang',d===cur)})}
+  ds.forEach(function(d){d.a.classList.toggle('dang',d===cur)});
+  var mx=/^muc-(\d+)$/.exec(cur&&cur.el?cur.el.id:'');if(mx&&NGHE&&NGHE.xem)NGHE.xem(+mx[1]-1)}
  window.addEventListener('scroll',to,{passive:true});to()})();
 
 var root=document.documentElement;try{var th=localStorage.getItem('thm');if(th)root.setAttribute('data-theme',th);else if(matchMedia('(prefers-color-scheme: dark)').matches)root.setAttribute('data-theme','dark')}catch(e){}
