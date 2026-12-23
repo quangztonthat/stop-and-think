@@ -218,8 +218,8 @@ body.co-lg .lg{display:block}
 @media(min-width:1200px){
  .khungtrang{display:grid;grid-template-columns:260px minmax(0,1fr)}
  .ml{display:block;position:sticky;top:52px;align-self:start;max-height:calc(100vh - 52px);overflow:auto;padding:20px 12px 20px 24px;border-right:1px solid var(--rule)}
- .mlbtn{display:none}
 }
+
 @media(max-width:1199px){
  .ml.mo{display:block;position:fixed;z-index:30;top:48px;left:0;bottom:0;width:min(320px,86vw);overflow:auto;background:var(--bg);padding:16px;box-shadow:4px 0 18px rgba(0,0,0,.25)}
 }
@@ -234,6 +234,35 @@ body.co-lg .lg{display:block}
  body.co-lg .ml{display:none}
  body.co-lg .mlbtn{display:inline-block}
  body.co-lg .ml.mo{display:block;position:fixed;z-index:30;top:48px;left:0;bottom:0;width:320px;max-height:none;overflow:auto;background:var(--bg);padding:16px;box-shadow:4px 0 18px rgba(0,0,0,.25)}}
+/* v1.8.0 (Quang 23-12-2026: "có thêm nút để ấn hiện hay ẩn được không" · "để cả 2 kiểu lựa chọn"): nút mục lục ẩn / hiện cột trái trên màn rộng, nhớ cho lần sau */
+.mlbtn{white-space:nowrap;cursor:pointer}
+@media(min-width:1200px){body.an-ml .khungtrang{grid-template-columns:minmax(0,1fr)}body.an-ml .ml:not(.mo){display:none}
+ body.an-ml.co-lg .khungtrang{grid-template-columns:minmax(0,1fr) 340px}}
+/* v1.8.0 hai kiểu đọc. body.lien = đọc liền: hình đứng yên, lời mọi bước bày hết; không có lớp này = bấm từng bước như trước */
+.kd{display:inline-flex;margin:14px 0 0;border:1.5px solid var(--use-line);border-radius:8px;overflow:hidden}
+.kd button{border:0;background:var(--bg);color:var(--ink);font:inherit;font-size:calc(15.5px*var(--kk,1));font-weight:600;padding:8px 14px;cursor:pointer;min-height:40px}
+.kd button[aria-pressed=true]{background:var(--accent-dac);color:#fff}
+.dl{display:none}
+body.lien .dan-dau,body.lien .dan-noi{display:none}
+body.lien .dl{display:block}
+body.lien .dan{border:0;background:none;padding:0;margin:0 0 14px}
+.dl-b{border-left:4px solid var(--rule);padding:7px 10px 7px 14px;cursor:pointer;color:var(--ink);font-size:calc(17px*var(--kk,1));line-height:1.55}
+.dl-b.dang{border-left-color:var(--accent-line);background:var(--accent-nhat)}
+.dl-b b.ten{display:block;font-size:calc(14.5px*var(--kk,1));color:var(--accent-chu)}
+.dl-b p{margin:0 0 5px}.dl-b p.lc{margin:0 0 2px 12px}.dl-b summary{cursor:pointer;font-weight:600;padding:4px 0}.dl-b ul{margin:2px 0 4px;padding-left:20px}.dl-b li{margin:3px 0}
+.dl .key{margin:10px 0 4px}
+body.lien .dan-cum.ngang{display:grid;gap:20px;align-items:start}
+body.lien .dan-cum.ngang>.dan-trai{position:sticky;top:var(--dan-tren,60px)}
+body.lien .dan-cum.ghim>.fig,body.lien .dan-cum.ghim>.row2{position:sticky;top:calc(var(--dan-tren,54px) - 9px);z-index:3;box-shadow:0 7px 10px -8px rgba(0,0,0,.4)}
+body.lien .dan-cum.thap>.fig{overflow:auto;box-sizing:border-box}body.lien .dan-cum.thap>.fig>.goiy{display:block;position:sticky;left:0;bottom:-4px;background:var(--bg);padding:3px 0}
+@media(max-width:600px){body.lien .dan-cum.ghim>.fig{padding:4px;margin-left:-8px;margin-right:-8px}}
+/* v1.8.0 cả bài trong một màn hình: hình thu nhỏ của từng mục + câu chốt */
+.cb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;margin:16px 0 26px}
+.cb a{display:block;color:var(--ink);text-decoration:none}
+.cb .o{height:150px;border-bottom:3px solid var(--accent-line);overflow:hidden;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cb .o svg{width:100%;height:146px;min-width:0}.cb b{display:block;margin:7px 0 2px;font-size:calc(17px*var(--kk,1));line-height:1.3}.cb .cau{font-size:calc(15px*var(--kk,1));line-height:1.45;display:block}
+@media(max-width:900px){.cb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cb{grid-template-columns:1fr;gap:14px}.cb a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 10px;align-items:start}.cb .o{height:76px;grid-row:1/3}.cb .o svg{height:72px}.cb b{margin:0}}
 </style>
 </head>
 <body>
@@ -313,7 +342,7 @@ function P(d,o={}){return E('path',{d,fill:o.f||'none',stroke:o.s||INK,'stroke-w
 function Cc(cx,cy,r,o={}){return E('circle',{cx,cy,r:Math.max(r,0),fill:o.f||G1,stroke:o.s||INK,'stroke-width':o.sw??2,'stroke-dasharray':o.da||'',opacity:o.op??1})}
 function MUI(x1,y1,x2,y2,o={}){const a=Math.atan2(y2-y1,x2-x1),h=o.h||10;return P(`M${x1} ${y1} L${x2} ${y2}`,o)+P(`M${x2-h*Math.cos(a-0.5)} ${y2-h*Math.sin(a-0.5)} L${x2} ${y2} L${x2-h*Math.cos(a+0.5)} ${y2-h*Math.sin(a+0.5)}`,{...o,da:''})}
 const pipe=(d,on,w=12)=>P(d,{sw:w+4})+P(d,{sw:w,s:on?BL2:W});
-const NGOAC=(x1,x2,y,s,o={})=>P(`M${x1} ${y-6} V${y} H${x2} V${y-6}`,{s:o.c||G3,sw:1.5})+T((x1+x2)/2,y+17,s,{fs:13,fw:o.fw||700,c:o.tc||INK});
+const NGOAC=(x1,x2,y,s,o={})=>P(`M${x1} ${y-6} V${y} H${x2} V${y-6}`,{s:o.c||G3,sw:1.5})+T((x1+x2)/2,y+17,s,{fs:13.5,fw:o.fw||700,c:o.tc||INK});
 const DEFS='<defs><pattern id="soc" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#EEEEF2"></rect><rect width="3" height="8" fill="#747480"></rect></pattern></defs>';
 const NHOM=[['tc','Tài chính & định giá','dòng tiền, chiết khấu, chi phí vốn, đòn bẩy, vốn lưu động'],['ma','M&A','chia giá trị, trả giá, cấu trúc giao dịch, phân bổ giá mua'],['nganh','Phân tích ngành','sức ép cạnh tranh, chi phí ngành, vòng đời, quy mô thị trường, mức tập trung'],['mh','Mô hình kinh doanh','khách hàng vào ra, kinh tế đơn vị, hoà vốn, hiệu ứng mạng'],['kn','Kỹ năng','quan sát, chú ý, ghi nhận']];
 const MAU=[];
@@ -328,7 +357,7 @@ mau({id:'be',nhom:'tc',ten:'Bể nước chia theo thứ tự ưu tiên',co:true
   g+=pipe('M20 40 H170 V70',true,10)+R(8,30,16,20,{f:G2,rx:3})+T(20,20,'Giá trị '+f0(S.v)+' chảy vào',{a:'start',fw:700});
   g+=E('rect',{x:166,y:70,width:8,height:Math.max(0,y0-a*k-70),fill:BL2});
   g+=R(110,y0-hA,120,hA)+E('rect',{x:112,y:y0-a*k,width:116,height:Math.max(0,a*k-1),fill:BL2});
-  g+=pipe(`M230 ${y0-hA+5} H290 V${y0-12} H340`,b>0.5,10)+T(100,Math.max(y0-hA+5,68),'nợ '+f0(S.n),{a:'end',c:G3,fs:13});
+  g+=pipe(`M230 ${y0-hA+5} H290 V${y0-12} H340`,b>0.5,10)+T(100,Math.max(y0-hA+5,68),'nợ '+f0(S.n),{a:'end',c:G3,fs:13.5});
   g+=R(340,30,200,220)+E('rect',{x:342,y:y0-Math.min(b*k,220),width:196,height:Math.max(0,Math.min(b*k,220)-1),fill:BL});
   if(b*k>30)g+=T(440,y0-b*k/2+6,f0(b),{fw:700,fs:20});else g+=T(440,150,'cổ đông nhận 0',{fw:700});
   g+=P(`M10 ${y0+1} H600`)+T(170,y0+24,'1 · Chủ nợ trước',{fw:700})+T(440,y0+24,'2 · Cổ đông phần còn lại',{fw:700});
@@ -359,12 +388,12 @@ mau({id:'ongro',nhom:'tc',ten:'Ống rò: từ EBITDA đến dòng tiền tự d
   for(const [xi,d,ten] of vt){const w=Math.abs(d)*k;
    if(d>=0){day_pts.push([xi,y+h],[xi,y+h-w]);if(w>0.5)ong+=E('rect',{x:xi,y:y+h-w,width:w,height:day-(y+h-w),fill:G2})+MUI(xi+w/2,day-10,xi+w/2,day+5,{s:G3,sw:1.5,h:7});h-=w}
    else{day_pts.push([xi+w,y+h],[xi+w,y+h+w]);ong+=E('rect',{x:xi,y:y+h,width:w,height:day-(y+h),fill:BL2})+MUI(xi+w/2,day+5,xi+w/2,day-10,{s:DAM,sw:1.5,h:7});h+=w}
-   g+=T(xi+w/2,day+23,ten,{fs:13,fw:700,c:d<0?DAM:INK});xc=xi+w}
+   g+=T(xi+w/2,day+23,ten,{fs:13.5,fw:700,c:d<0?DAM:INK});xc=xi+w}
   let d=d0+`V${y+h} `;for(let q=day_pts.length-1;q>=0;q--)d+=`L${day_pts[q][0]} ${day_pts[q][1]} `;d+=`L30 ${y+E0*k} Z`;
   g=E('path',{d,fill:BL2})+E('rect',{x:xc,y,width:520-xc,height:Math.max(h,0),fill:BL})+ong+g;
   g+=P(`M30 ${y} H520`,{s:INK,sw:1.5})+T(30,38,'EBITDA '+f0(E0)+' vào ống',{a:'start',fw:700});
-  g+=T(530,y+Math.max(h,0)/2+2,'Dòng tiền',{a:'start',fs:13,c:G3})+T(530,y+Math.max(h,0)/2+22,'tự do '+f0(fcf),{a:'start',fw:700,fs:16,c:DAM});
-  g+=T(30,276,'giả định: khấu hao 20, thuế 20% trên EBITDA − khấu hao',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(530,y+Math.max(h,0)/2+2,'Dòng tiền',{a:'start',fs:13.5,c:G3})+T(530,y+Math.max(h,0)/2+22,'tự do '+f0(fcf),{a:'start',fw:700,fs:16,c:DAM});
+  g+=T(30,276,'giả định: khấu hao 20, thuế 20% trên EBITDA − khấu hao',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'chuyen',nhom:'tc',ten:'Băng chuyền chiết khấu: tiền tương lai co lại',co:false,vb:'0 0 640 280',
  hop:'<b>Ý cần giảng:</b> tiền càng xa càng ít giá trị hôm nay — đi ngược thời gian, mỗi năm co một lần theo lãi suất.',
@@ -374,9 +403,9 @@ mau({id:'chuyen',nhom:'tc',ten:'Băng chuyền chiết khấu: tiền tương la
  ve(S){let g='',tong=0;const xn=n=>110+n*95;g+=R(20,176,600,20,{f:G2,rx:10});for(let i=0;i<14;i++)g+=Cc(40+i*44,186,4,{f:W,sw:1.5});
   g+=R(20,60,90,100,{f:G1})+T(65,52,'Hôm nay',{fw:700});
   for(let n=1;n<=5;n++){const x=xn(n),pv=100/Math.pow(1+S.r,n),rr=Math.sqrt(pv/100)*42;tong+=pv;
-   g+=Cc(x,112,42,{f:'none',s:G2,sw:1.5,da:'5 4'})+Cc(x,112,rr,{f:BL2})+T(x,118,f0(pv),{fw:700,fs:15})+T(x,220,'Năm '+n,{fw:700})+T(x,238,'100 ÷ '+f2(Math.pow(1+S.r,n)),{c:G3,fs:12.5})}
+   g+=Cc(x,112,42,{f:'none',s:G2,sw:1.5,da:'5 4'})+Cc(x,112,rr,{f:BL2})+T(x,118,f0(pv),{fw:700,fs:15})+T(x,220,'Năm '+n,{fw:700})+T(x,238,'100 ÷ '+f2(Math.pow(1+S.r,n)),{c:G3,fs:13.5})}
   for(let n=1;n<=5;n++){const p=((this.t/5)+n*0.17)%1,x=xn(n)+(65-xn(n))*p,v=100/Math.pow(1+S.r,n*p);g+=Cc(x,170,Math.sqrt(v/100)*9,{f:BL,sw:1.5})}
-  g+=T(65,108,f0(tong),{fw:700,fs:22,c:DAM})+T(65,128,'tổng hôm nay',{fs:12.5})+T(330,270,'Vòng nét đứt = 100 sẽ nhận · lãi suất '+pc(S.r)+' · cộng thẳng 500 là sai',{c:G3,fs:13});
+  g+=T(65,108,f0(tong),{fw:700,fs:22,c:DAM})+T(65,128,'tổng hôm nay',{fs:13.5})+T(330,270,'Vòng nét đứt = 100 sẽ nhận · lãi suất '+pc(S.r)+' · cộng thẳng 500 là sai',{c:G3,fs:13.5});
   return g}});
 
 mau({id:'pha',nhom:'tc',ten:'Pha hai bình: bình quân có trọng số',co:false,vb:'0 0 640 300',
@@ -385,12 +414,12 @@ mau({id:'pha',nhom:'tc',ten:'Pha hai bình: bình quân có trọng số',co:fal
  vd:'<b>Dùng cho:</b> WACC (nợ rẻ + vốn chủ đắt) · giá vốn bình quân hàng tồn kho · lãi suất bình quân danh mục.',
  D:{d:0.3},keo:[['d','Tỷ trọng nợ',0,0.8,0.05,'%']],
  ve(S){const kd=0.06,ke=0.14,w=S.d*kd+(1-S.d)*ke,y0=250;let g='';
-  const binh=(x,ten,lv,r,mau)=>R(x,y0-150,110,150)+E('rect',{x:x+2,y:y0-lv*150,width:106,height:Math.max(0,lv*150-1),fill:mau})+T(x+55,y0+22,ten,{fw:700})+T(x+55,y0+40,'giá '+pc(r),{c:G3,fs:13});
+  const binh=(x,ten,lv,r,mau)=>R(x,y0-150,110,150)+E('rect',{x:x+2,y:y0-lv*150,width:106,height:Math.max(0,lv*150-1),fill:mau})+T(x+55,y0+22,ten,{fw:700})+T(x+55,y0+40,'giá '+pc(r),{c:G3,fs:13.5});
   g+=binh(40,'Nợ (sau thuế)',S.d,kd,BL2)+binh(190,'Vốn chủ',1-S.d,ke,DAM);
   const t=(w-kd)/(ke-kd),mix=`rgb(${Math.round(127+(10-127)*t)},${Math.round(196+(109-196)*t)},${Math.round(252+(190-252)*t)})`;
   g+=pipe('M150 240 H175',true,8)+pipe('M300 240 H400',true,8);
   g+=P(`M400 ${y0-170} L420 ${y0} H560 L580 ${y0-170}`,{f:G1})+E('path',{d:`M404 ${y0-150} L421 ${y0-2} H559 L576 ${y0-150} Z`,fill:mix});
-  g+=T(490,y0-90,pc(w),{fw:700,fs:24,c:w>0.12?W:INK})+T(490,y0+22,'Bình trộn = WACC',{fw:700})+T(490,y0+40,pc(S.d)+' × 6% + '+pc(1-S.d)+' × 14%',{c:G3,fs:12.5});return g}});
+  g+=T(490,y0-90,pc(w),{fw:700,fs:24,c:w>0.12?W:INK})+T(490,y0+22,'Bình trộn = WACC',{fw:700})+T(490,y0+40,pc(S.d)+' × 6% + '+pc(1-S.d)+' × 14%',{c:G3,fs:13.5});return g}});
 
 mau({id:'khe',nhom:'tc',ten:'Khe hẹp làm cột vọt lên',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> kết quả chia cho một hiệu số — hiệu càng nhỏ, kết quả càng nhạy; chạm 0 thì công thức vỡ.',
@@ -400,7 +429,7 @@ mau({id:'khe',nhom:'tc',ten:'Khe hẹp làm cột vọt lên',co:false,vb:'0 0 6
  ve(S){const r=0.09,cf=10,gap=r-S.g,tv=gap>0.004?cf/gap:Infinity,y0=260;let g='';
   const yr=y0-r*2200,yg=y0-S.g*2200;
   g+=R(60,yr,60,y0-yr,{f:G2,rx:4})+T(90,yr-8,'WACC '+pc(r),{fw:700,fs:13.5})+R(140,yg,60,y0-yg,{f:BL2,rx:4})+T(170,yg-8,'g '+pc(S.g),{fw:700,fs:13.5});
-  g+=P(`M205 ${yr} H230 M205 ${yg} H230 M222 ${yr} V${yg}`,{s:G3})+T(238,(yr+yg)/2+5,'khe '+pc(gap),{a:'start',c:G3,fs:13});
+  g+=P(`M205 ${yr} H230 M205 ${yg} H230 M222 ${yr} V${yg}`,{s:G3})+T(238,(yr+yg)/2+5,'khe '+pc(gap),{a:'start',c:G3,fs:13.5});
   const h=Math.min(isFinite(tv)?tv*0.6:999,230),vo=h>=229;g+=R(380,y0-h,110,h,{f:vo?SOC:BL,rx:4})+T(435,y0-h-10,vo?'vượt khung — công thức vỡ':'Giá trị cuối kỳ '+f0(tv),{fw:700,fs:15});
   g+=T(435,y0+22,'= 10 ÷ khe',{fw:700,fs:13.5});return P(`M30 ${y0} H620`)+g}});
 
@@ -413,7 +442,7 @@ mau({id:'thang',nhom:'tc',ten:'Cầu thang nhân nối tiếp',co:false,vb:'0 0 
   const bac=(x,v,ten,mau)=>R(x,y0-v*k,120,v*k,{f:mau,rx:4})+T(x+60,y0-v*k-8,f1(v),{fw:700,fs:15})+T(x+60,y0+22,ten,{fw:700,fs:13.5});
   g+=bac(40,v0,'Giá trị gốc',G2)+bac(200,v1,'× (1 − '+pc(S.a)+')',BL2)+bac(360,v2,'× (1 − '+pc(S.b)+')',BL);
   g+=P(`M160 ${y0-v0*k} H200 M320 ${y0-v1*k} H360`,{s:G3,da:'5 4'});
-  g+=P(`M500 ${y0-sai*k} H620`,{s:INK,sw:2.5,da:'7 5'})+T(560,y0-sai*k-8,'nếu cộng dồn: '+f1(sai),{fw:700,fs:13})+T(560,y0-sai*k+18,'thấp hơn đúng '+f1(v2-sai),{c:G3,fs:12.5});
+  g+=P(`M500 ${y0-sai*k} H620`,{s:INK,sw:2.5,da:'7 5'})+T(560,y0-sai*k-8,'nếu cộng dồn: '+f1(sai),{fw:700,fs:13.5})+T(560,y0-sai*k+18,'thấp hơn đúng '+f1(v2-sai),{c:G3,fs:13.5});
   return P(`M20 ${y0} H630`)+g}});
 
 mau({id:'rang',nhom:'tc',ten:'Bánh răng khuếch đại: đòn bẩy hoạt động',co:false,vb:'0 0 640 310',
@@ -426,10 +455,10 @@ mau({id:'rang',nhom:'tc',ten:'Bánh răng khuếch đại: đòn bẩy hoạt đ
    d+=`M${cx+rr*Math.cos(t)} ${cy+rr*Math.sin(t)} L${cx+(rr+8)*Math.cos(t+0.06)} ${cy+(rr+8)*Math.sin(t+0.06)} L${cx+(rr+8)*Math.cos(t2-0.06)} ${cy+(rr+8)*Math.sin(t2-0.06)} L${cx+rr*Math.cos(t2)} ${cy+rr*Math.sin(t2)} `}
    const ar=a*Math.PI/180;return Cc(cx,cy,rr,{f})+P(d,{f})+P(`M${cx} ${cy} L${cx+rr*0.8*Math.cos(ar)} ${cy+rr*0.8*Math.sin(ar)}`,{sw:4})+Cc(cx,cy,6,{f:INK})};
   let g=banh(cx1,Rr,a1,G2)+banh(cx2,r,a2,BL);
-  g+=R(410,40,14,14,{f:G2,rx:3,sw:1.5})+T(430,52,'bánh to = doanh thu (bánh dẫn)',{a:'start',fs:13})+R(410,64,14,14,{f:BL,rx:3,sw:1.5})+T(430,76,'bánh nhỏ = lợi nhuận',{a:'start',fs:13});
+  g+=R(410,40,14,14,{f:G2,rx:3,sw:1.5})+T(430,52,'bánh to = doanh thu (bánh dẫn)',{a:'start',fs:13.5})+R(410,64,14,14,{f:BL,rx:3,sw:1.5})+T(430,76,'bánh nhỏ = lợi nhuận',{a:'start',fs:13.5});
   g+=T(410,124,'Doanh thu +'+pc(S.g),{a:'start',fw:700,fs:16})+T(410,150,'× hệ số đòn bẩy '+f1(dol),{a:'start',fs:15})+T(410,182,'= Lợi nhuận +'+pc(S.g*dol),{a:'start',fw:700,fs:19,c:DAM});
-  g+=T(410,214,'hệ số = lãi góp ÷ lợi nhuận',{a:'start',fs:12.5,c:G3})+T(410,232,'= (20 + 80 × '+pc(S.s)+') ÷ 20',{a:'start',fs:12.5,c:G3});
-  g+=T(20,300,'giả định: doanh thu 100, tổng chi phí 80; bánh nhỏ quay gấp '+f1(dol)+' lần bánh to',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(410,214,'hệ số = lãi góp ÷ lợi nhuận',{a:'start',fs:13.5,c:G3})+T(410,232,'= (20 + 80 × '+pc(S.s)+') ÷ 20',{a:'start',fs:13.5,c:G3});
+  g+=T(20,300,'giả định: doanh thu 100, tổng chi phí 80; bánh nhỏ quay gấp '+f1(dol)+' lần bánh to',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'bapbenh',nhom:'tc',ten:'Chồng khối chênh lệch: đòn bẩy tài chính',co:false,vb:'0 0 640 342',
  hop:'<b>Ý cần giảng:</b> vay nợ nhân phần chênh giữa lợi nhuận trên tài sản và lãi vay — chênh dương thì đẩy ROE lên, chênh âm thì kéo xuống.',
@@ -437,15 +466,15 @@ mau({id:'bapbenh',nhom:'tc',ten:'Chồng khối chênh lệch: đòn bẩy tài 
  vd:'<b>Dùng cho:</b> ROE = ROA + (ROA − lãi vay) × nợ/vốn chủ · vì sao đòn bẩy là con dao hai lưỡi · so ROE giữa các công ty khác mức vay.',
  D:{roa:0.12,de:1},keo:[['roa','ROA',0,0.2,0.01,'%'],['de','Nợ / vốn chủ (lần)',0,2,0.25]],
  ve(S){const kd=0.08,k=420,y0=230,sp=S.roa-kd,roe=S.roa+sp*S.de,Y=v=>y0-v*k;let g='';
-  g+=P(`M50 ${y0} H390`);g+=P(`M50 ${Y(kd)} H390`,{s:G3,da:'6 5',sw:1.5})+T(396,Y(kd)+4,'lãi vay 8%',{a:'start',fs:12.5,c:G3});
+  g+=P(`M50 ${y0} H390`);g+=P(`M50 ${Y(kd)} H390`,{s:G3,da:'6 5',sw:1.5})+T(396,Y(kd)+4,'lãi vay 8%',{a:'start',fs:13.5,c:G3});
   g+=R(80,Math.min(Y(S.roa),y0),100,Math.abs(S.roa*k),{f:G2,rx:3})+T(130,Y(S.roa)-8,'ROA '+pc(S.roa),{fw:700,fs:14,halo:1});
   g+=R(260,Math.min(Y(S.roa),y0),100,Math.abs(S.roa*k),{f:G2,rx:3,sw:1.5});
   let b=S.roa;for(let i=0;i<S.de-1e-9;i+=1){const ph=Math.min(1,S.de-i),nb=b+sp*ph;const y1=Math.min(Y(b),Y(nb)),hh=Math.abs(sp*ph*k);
-   g+=R(260,y1,100,hh,{f:sp>=0?(i%2?BL2:BL):SOC,rx:2,sw:1.5});if(hh>15)g+=T(310,y1+hh/2+5,'×'+(i+1),{fs:12.5,fw:700,halo:sp<0?1:0});b=nb}
+   g+=R(260,y1,100,hh,{f:sp>=0?(i%2?BL2:BL):SOC,rx:2,sw:1.5});if(hh>15)g+=T(310,y1+hh/2+5,'×'+(i+1),{fs:13.5,fw:700,halo:sp<0?1:0});b=nb}
   g+=T(310,roe>=0?Y(Math.max(roe,S.roa))-8:Y(Math.min(roe,0))+20,'ROE '+pc(roe),{fw:700,fs:15,c:roe>=S.roa?DAM:INK,halo:1});
-  g+=T(130,336,'ROA (cả doanh nghiệp)',{fs:13,fw:700})+T(310,336,'ROE (phần vốn chủ)',{fs:13,fw:700});
+  g+=T(130,336,'ROA (cả doanh nghiệp)',{fs:13.5,fw:700})+T(310,336,'ROE (phần vốn chủ)',{fs:13.5,fw:700});
   g+=T(410,60,'ROA '+pc(S.roa)+' − lãi vay 8% = chênh '+pc(sp),{a:'start',fs:13.5})+T(410,84,'× nợ / vốn chủ '+f2(S.de)+' = '+(sp*S.de>=0?'+':'')+pc(sp*S.de),{a:'start',fs:13.5});
-  g+=T(410,116,'ROE = '+pc(roe),{a:'start',fw:700,fs:19,c:roe>=S.roa?DAM:INK})+T(410,142,sp>=0?'ROA trên lãi vay: nợ đẩy ROE lên':'ROA dưới lãi vay: nợ kéo ROE xuống',{a:'start',fs:12.5,c:G3});
+  g+=T(410,116,'ROE = '+pc(roe),{a:'start',fw:700,fs:19,c:roe>=S.roa?DAM:INK})+T(410,142,sp>=0?'ROA trên lãi vay: nợ đẩy ROE lên':'ROA dưới lãi vay: nợ kéo ROE xuống',{a:'start',fs:13.5,c:G3});
   return g}});
 
 mau({id:'vongtien',nhom:'tc',ten:'Thước ngày: tiền bị kẹt bao lâu',co:false,vb:'0 0 640 295',
@@ -456,12 +485,12 @@ mau({id:'vongtien',nhom:'tc',ten:'Thước ngày: tiền bị kẹt bao lâu',co
  ve(S){const x0=60,k=2.2,X=d=>x0+d*k,ck=S.dio+S.dso,ccc=ck-S.dpo;let g='';
   g+=T(x0,48,'Chu kỳ kinh doanh = tồn kho + phải thu = '+f0(ck)+' ngày',{a:'start',fw:700,fs:13.5});
   g+=R(x0,58,S.dio*k,30,{f:G2,rx:3})+R(X(S.dio),58,S.dso*k,30,{f:BL2,rx:3});
-  if(S.dio*k>56)g+=T(x0+S.dio*k/2,78,'kho '+f0(S.dio),{fs:13,fw:700});if(S.dso*k>84)g+=T(X(S.dio)+S.dso*k/2,78,'phải thu '+f0(S.dso),{fs:13,fw:700});
+  if(S.dio*k>56)g+=T(x0+S.dio*k/2,78,'kho '+f0(S.dio),{fs:13.5,fw:700});if(S.dso*k>84)g+=T(X(S.dio)+S.dso*k/2,78,'phải thu '+f0(S.dso),{fs:13.5,fw:700});
   g+=T(x0,124,'Được nợ nhà cung cấp: '+f0(S.dpo)+' ngày',{a:'start',fw:700,fs:13.5,halo:1})+R(x0,134,S.dpo*k,30,{f:BL,rx:3});
   g+=P(`M${X(ck)} 92 V236 M${X(S.dpo)} 168 V236`,{s:G3,da:'4 4',sw:1.5});
   if(ccc>=0){g+=T(x0,200,'Tiền bị kẹt = '+f0(ck)+' − '+f0(S.dpo)+' = '+f0(ccc)+' ngày',{a:'start',fw:700,fs:13.5,halo:1})+R(X(S.dpo),208,ccc*k,26,{f:SOC,rx:3})}
   else g+=T(x0,200,'Âm '+f0(-ccc)+' ngày: nhà cung cấp tài trợ cho mình',{a:'start',fw:700,fs:13.5,halo:1,c:DAM})+R(X(ck),208,-ccc*k,26,{f:BL2,rx:3});
-  g+=P(`M${x0} 250 H${X(240)}`);for(let d=0;d<=240;d+=30)g+=P(`M${X(d)} 250 V256`)+T(X(d),272,d,{fs:12.5,c:G3});g+=T(X(240),290,'ngày',{a:'end',fs:12.5,c:G3});
+  g+=P(`M${x0} 250 H${X(240)}`);for(let d=0;d<=240;d+=30)g+=P(`M${X(d)} 250 V256`)+T(X(d),272,d,{fs:13.5,c:G3});g+=T(X(240),290,'ngày',{a:'end',fs:13.5,c:G3});
   return g}});
 
 mau({id:'dongho',nhom:'tc',ten:'Đồng hồ có vùng ngưỡng',co:false,vb:'0 0 640 280',
@@ -473,7 +502,7 @@ mau({id:'dongho',nhom:'tc',ten:'Đồng hồ có vùng ngưỡng',co:false,vb:'0
   const cung=(a,b,mau)=>{const p=(v,rr)=>[cx+rr*Math.cos(ang(v)),cy-rr*Math.sin(ang(v))];const [x1,y1]=p(a,r),[x2,y2]=p(b,r),[x3,y3]=p(b,r-30),[x4,y4]=p(a,r-30);
    return E('path',{d:`M${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} L${x3} ${y3} A${r-30} ${r-30} 0 0 0 ${x4} ${y4} Z`,fill:mau,stroke:INK,'stroke-width':1.5})};
   g+=cung(0,3,BL2)+cung(3,3.5,G2)+cung(3.5,6,SOC);
-  for(let v=0;v<=6;v++){const a=ang(v);g+=T(cx+(r+18)*Math.cos(a),cy-(r+18)*Math.sin(a)+5,v+'x',{c:G3,fs:13})}
+  for(let v=0;v<=6;v++){const a=ang(v);g+=T(cx+(r+18)*Math.cos(a),cy-(r+18)*Math.sin(a)+5,v+'x',{c:G3,fs:13.5})}
   const a=ang(Math.min(S.x,6));g+=P(`M${cx} ${cy} L${cx+(r-40)*Math.cos(a)} ${cy-(r-40)*Math.sin(a)}`,{sw:5})+Cc(cx,cy,12,{f:INK});
   g+=T(cx,cy+38,f1(S.x)+'x — '+(S.x<=3?'an toàn':S.x<=3.5?'sát ngưỡng':'vượt cam kết 3,5x'),{fw:700,fs:16,c:S.x<=3?DAM:INK});return g}});
 
@@ -485,11 +514,11 @@ mau({id:'cautuyet',nhom:'tc',ten:'Quả cầu tuyết: lãi kép',co:false,vb:'0
  ve(S){const fv=100*Math.pow(1+S.r,S.n),don=100*(1+S.r*S.n),p=S.n/25,px=40+p*520,py=70+(px-30)*180/570,nx=0.301,ny=-0.954;let g='';
   g+=E('path',{d:'M30 70 L610 253 V290 H30 Z',fill:G1})+P('M30 70 L610 253',{sw:2});
   const RR=v=>10*Math.sqrt(v/100),diem=(k,v)=>{const x=40+k/25*520,y=70+(x-30)*180/570,r=RR(v);return [x+nx*r,y+ny*r,r]};
-  for(let k=5;k<S.n;k+=5){const [x,y,r]=diem(k,100*Math.pow(1+S.r,k));g+=Cc(x,y,r,{f:G1,s:G3,sw:1.2})+T(x,y-r-6,f0(100*Math.pow(1+S.r,k)),{fs:12.5,c:G3,halo:1})}
+  for(let k=5;k<S.n;k+=5){const [x,y,r]=diem(k,100*Math.pow(1+S.r,k));g+=Cc(x,y,r,{f:G1,s:G3,sw:1.2})+T(x,y-r-6,f0(100*Math.pow(1+S.r,k)),{fs:13.5,c:G3,halo:1})}
   const rr=RR(fv),rd=RR(don);
   g+=Cc(px+nx*rr,py+ny*rr,rr,{f:BL2})+Cc(px+nx*rd,py+ny*rd,rd,{f:'none',s:INK,sw:1.5,da:'5 4'});
-  g+=T(620,40,'Năm '+f0(S.n)+': lãi kép '+f0(fv),{a:'end',fw:700,fs:16,c:DAM})+T(620,64,'lãi đơn chỉ '+f0(don),{a:'end',fs:14})+T(620,86,'gấp đôi sau khoảng '+f1(72/(S.r*100))+' năm (quy tắc 72)',{a:'end',fs:12.5,c:G3});
-  g+=T(40,282,'bỏ vào 100 · diện tích quả cầu = số tiền · vòng nét đứt = nếu chỉ lãi đơn · cầu nhạt = mốc 5 năm',{a:'start',fs:12.5});return g}});
+  g+=T(620,40,'Năm '+f0(S.n)+': lãi kép '+f0(fv),{a:'end',fw:700,fs:16,c:DAM})+T(620,64,'lãi đơn chỉ '+f0(don),{a:'end',fs:14})+T(620,86,'gấp đôi sau khoảng '+f1(72/(S.r*100))+' năm (quy tắc 72)',{a:'end',fs:13.5,c:G3});
+  g+=T(40,282,'bỏ vào 100 · diện tích quả cầu = số tiền · vòng nét đứt = nếu chỉ lãi đơn · cầu nhạt = mốc 5 năm',{a:'start',fs:13.5});return g}});
 
 mau({id:'beta',nhom:'tc',ten:'Hai con sóng: beta và chi phí vốn chủ',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> beta là cổ phiếu dao động mạnh gấp bao nhiêu lần thị trường — dao động càng mạnh, nhà đầu tư đòi lãi càng cao.',
@@ -499,10 +528,10 @@ mau({id:'beta',nhom:'tc',ten:'Hai con sóng: beta và chi phí vốn chủ',co:f
  ve(S){const t=this.t||0,m=x=>0.06*Math.sin(x/40+t*1.2)+0.04*Math.sin(x/17+t*2.1),Y=v=>150-v*400,ke=0.04+S.b*0.06;let g='',a='',c='';
   for(let x=40;x<=400;x+=4){a+=(x>40?'L':'M')+x+' '+Y(m(x))+' ';c+=(x>40?'L':'M')+x+' '+Y(S.b*m(x))+' '}
   g+=P('M40 150 H400',{s:G2,da:'4 4',sw:1.5})+P(a,{s:G3,sw:2})+P(c,{s:BL,sw:3});
-  g+=P('M40 24 H64',{s:G3,sw:2})+T(70,29,'thị trường',{a:'start',fs:13})+P('M160 24 H184',{s:BL,sw:3})+T(190,29,'cổ phiếu = beta × thị trường',{a:'start',fs:13});
+  g+=P('M40 24 H64',{s:G3,sw:2})+T(70,29,'thị trường',{a:'start',fs:13.5})+P('M160 24 H184',{s:BL,sw:3})+T(190,29,'cổ phiếu = beta × thị trường',{a:'start',fs:13.5});
   g+=T(430,62,'Chi phí vốn chủ (CAPM)',{a:'start',fw:700,fs:14})+T(430,88,'= lãi suất phi rủi ro 4%',{a:'start',fs:13.5})+T(430,110,'+ beta '+f1(S.b)+' × phần bù 6%',{a:'start',fs:13.5});
-  g+=T(430,144,'= '+pc(ke),{a:'start',fw:700,fs:24,c:DAM})+T(430,178,'thị trường ±10%',{a:'start',fs:12.5,c:G3})+T(430,196,'→ cổ phiếu ±'+f0(S.b*10)+'%',{a:'start',fs:12.5,c:G3});
-  g+=T(40,282,'lãi suất phi rủi ro 4% và phần bù thị trường 6% là số minh hoạ',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(430,144,'= '+pc(ke),{a:'start',fw:700,fs:24,c:DAM})+T(430,178,'thị trường ±10%',{a:'start',fs:13.5,c:G3})+T(430,196,'→ cổ phiếu ±'+f0(S.b*10)+'%',{a:'start',fs:13.5,c:G3});
+  g+=T(40,282,'lãi suất phi rủi ro 4% và phần bù thị trường 6% là số minh hoạ',{a:'start',fs:13.5,c:G3});return g}});
 
 const ZR=Array.from({length:61},(_,i)=>Math.sin(i*1.7)*0.6+Math.sin(i*0.53+1)*0.5+Math.sin(i*3.1+2)*0.35);
 mau({id:'dadang',nhom:'tc',ten:'Nhiều sợi dây: đa dạng hoá rủi ro',co:false,vb:'0 0 640 295',
@@ -513,11 +542,11 @@ mau({id:'dadang',nhom:'tc',ten:'Nhiều sợi dây: đa dạng hoá rủi ro',co
  ve(S){const sd=n=>0.3*Math.sqrt(0.3+0.7/n),sp=sd(S.n),san=sd(1e9),Y=v=>150-v*240;let g='',d='';
   ZR.forEach((z,i)=>{d+=(i?'L':'M')+(40+i*4.8)+' '+Y(z*sp*0.8)+' '});
   g+=P(`M40 ${Y(sp)} H328 M40 ${Y(-sp)} H328`,{s:G3,da:'5 4',sw:1.2})+P('M40 150 H328',{s:G2,sw:1})+P(d,{s:BL,sw:2.5});
-  g+=T(184,32,'Danh mục '+f0(S.n)+' cổ phiếu: rủi ro '+pc(sp),{fw:700,fs:15,c:DAM})+T(184,270,'nét đứt = ± một độ lệch chuẩn',{fs:12.5,c:G3});
+  g+=T(184,32,'Danh mục '+f0(S.n)+' cổ phiếu: rủi ro '+pc(sp),{fw:700,fs:15,c:DAM})+T(184,270,'nét đứt = ± một độ lệch chuẩn',{fs:13.5,c:G3});
   const X=n=>380+(n-1)/29*230,Y2=v=>250-v*550;let c='';for(let n=1;n<=30;n++)c+=(n>1?'L':'M')+X(n)+' '+Y2(sd(n))+' ';
-  g+=P(`M380 250 H612 M380 250 V70`,{sw:1.5})+P(`M380 ${Y2(san)} H612`,{s:INK,da:'6 4',sw:1.5})+T(612,Y2(san)+18,'sàn '+pc(san),{a:'end',fs:12.5,fw:700});
-  g+=P(c,{s:DAM,sw:2.5})+Cc(X(S.n),Y2(sp),7,{f:BL});[1,10,20,30].forEach(n=>{g+=T(X(n),268,n,{fs:12.5,c:G3})});g+=T(612,286,'số cổ phiếu',{a:'end',fs:12.5,c:G3});
-  g+=T(386,64,'rủi ro danh mục',{a:'start',fs:12.5,c:G3})+T(40,290,'giả định: mỗi cổ phiếu dao động 30%, tương quan 0,3',{a:'start',fs:12.5,c:G3});return g}});
+  g+=P(`M380 250 H612 M380 250 V70`,{sw:1.5})+P(`M380 ${Y2(san)} H612`,{s:INK,da:'6 4',sw:1.5})+T(612,Y2(san)+18,'sàn '+pc(san),{a:'end',fs:13.5,fw:700});
+  g+=P(c,{s:DAM,sw:2.5})+Cc(X(S.n),Y2(sp),7,{f:BL});[1,10,20,30].forEach(n=>{g+=T(X(n),268,n,{fs:13.5,c:G3})});g+=T(612,286,'số cổ phiếu',{a:'end',fs:13.5,c:G3});
+  g+=T(386,64,'rủi ro danh mục',{a:'start',fs:13.5,c:G3})+T(40,290,'giả định: mỗi cổ phiếu dao động 30%, tương quan 0,3',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'tornado',nhom:'tc',ten:'Lốc xoáy độ nhạy: giả định nào quan trọng nhất',co:false,vb:'0 0 640 300',
  hop:'<b>Ý cần giảng:</b> đổi từng giả định một, đo giá trị chạy bao xa — thanh dài nhất ở trên cùng là giả định phải kiểm kỹ nhất.',
@@ -530,8 +559,8 @@ mau({id:'tornado',nhom:'tc',ten:'Lốc xoáy độ nhạy: giả định nào qu
    ['Tỷ lệ tái đầu tư',V(0.1,0.03,0.2,500,0.4+0.1*k),V(0.1,0.03,0.2,500,0.4-0.1*k)]].sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]));
   g+=P(`M${X(v0)} 46 V250`,{sw:2})+T(X(v0),38,'cơ sở '+f0(v0),{fw:700,fs:13.5});
   ds.forEach(([ten,lo,hi],i)=>{const y=58+i*38;g+=R(X(lo),y,X(v0)-X(lo),26,{f:G2,rx:2,sw:1.5})+R(X(v0),y,X(hi)-X(v0),26,{f:BL2,rx:2,sw:1.5})+
-   T(20,y+18,ten,{a:'start',fs:13.5,fw:700})+T(X(lo)-5,y+18,f0(lo),{a:'end',fs:12.5,c:G3})+T(X(hi)+5,y+18,f0(hi),{a:'start',fs:12.5,c:G3})});
-  g+=T(20,272,'mỗi thanh đổi một giả định: WACC và g ± '+f2(k)+' điểm %, biên ± '+f2(2*k)+' điểm,',{a:'start',fs:12.5,c:G3})+T(20,290,'doanh thu ± '+f0(10*k)+'%, tái đầu tư ± '+f0(10*k)+' điểm · xám = giảm, xanh = tăng',{a:'start',fs:12.5,c:G3});return g}});
+   T(20,y+18,ten,{a:'start',fs:13.5,fw:700})+T(X(lo)-5,y+18,f0(lo),{a:'end',fs:13.5,c:G3})+T(X(hi)+5,y+18,f0(hi),{a:'start',fs:13.5,c:G3})});
+  g+=T(20,272,'mỗi thanh đổi một giả định: WACC và g ± '+f2(k)+' điểm %, biên ± '+f2(2*k)+' điểm,',{a:'start',fs:13.5,c:G3})+T(20,290,'doanh thu ± '+f0(10*k)+'%, tái đầu tư ± '+f0(10*k)+' điểm · xám = giảm, xanh = tăng',{a:'start',fs:13.5,c:G3});return g}});
 
 const PEER=[5.2,6.0,6.8,7.1,7.5,8.0,8.4,9.0,14.5];
 mau({id:'boiso',nhom:'tc',ten:'Dãy chấm bội số: so sánh với công ty cùng ngành',co:false,vb:'0 0 640 270',
@@ -542,12 +571,12 @@ mau({id:'boiso',nhom:'tc',ten:'Dãy chấm bội số: so sánh với công ty c
  ve(S){const ds=PEER.filter(v=>S.ngoai<0.5||v<12),tb=ds.reduce((a,b)=>a+b,0)/ds.length,s=[...ds].sort((a,b)=>a-b),n=s.length,tv=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2,
   dung=S.tv>0.5?tv:tb,X=v=>60+(v-4)*42;let g='';
   g+=T(60,34,'9 công ty so sánh: EV / EBITDA',{a:'start',fw:700,fs:14});
-  g+=P(`M${X(4)} 140 H${X(16)}`);for(let v=4;v<=16;v+=2)g+=P(`M${X(v)} 140 V146`)+T(X(v),162,v+'x',{fs:12.5,c:G3});
+  g+=P(`M${X(4)} 140 H${X(16)}`);for(let v=4;v<=16;v+=2)g+=P(`M${X(v)} 140 V146`)+T(X(v),162,v+'x',{fs:13.5,c:G3});
   g+=P(`M${X(dung)} 64 V140`,{s:DAM,sw:3})+T(X(dung),58,(S.tv>0.5?'trung vị ':'trung bình ')+f1(dung)+'x',{fw:700,fs:14,c:DAM,halo:1});
   PEER.forEach(v=>{const bo=S.ngoai>0.5&&v>=12;g+=Cc(X(v),118,7,{f:bo?SOC:BL2,sw:1.5})});
-  if(S.ngoai>0.5)g+=T(X(14.5),100,'đã loại',{fs:12.5,c:G3});else g+=T(X(14.5),100,'ngoại lai',{fs:12.5,fw:700});
+  if(S.ngoai>0.5)g+=T(X(14.5),100,'đã loại',{fs:13.5,c:G3});else g+=T(X(14.5),100,'ngoại lai',{fs:13.5,fw:700});
   g+=R(60,196,dung*100*0.5,24,{f:BL2,rx:3,sw:1.5})+T(66+dung*100*0.5,213,f0(dung*100),{a:'start',fw:700,fs:15,c:DAM});
-  g+=T(60,188,'Giá trị doanh nghiệp = '+f1(dung)+'x × EBITDA 100',{a:'start',fs:13.5,fw:700})+T(60,250,'trung bình '+f1(tb)+'x · trung vị '+f1(tv)+'x — số bội số minh hoạ',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(60,188,'Giá trị doanh nghiệp = '+f1(dung)+'x × EBITDA 100',{a:'start',fs:13.5,fw:700})+T(60,250,'trung bình '+f1(tb)+'x · trung vị '+f1(tv)+'x — số bội số minh hoạ',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'quyen',nhom:'tc',ten:'Cửa một chiều: quyền chọn mua',co:false,vb:'0 0 640 270',
  hop:'<b>Ý cần giảng:</b> quyền chọn mua chỉ mở cửa khi giá vượt giá thực hiện — phía dưới thì bỏ quyền, chỉ mất phí; phía trên thì lãi theo giá.',
@@ -555,13 +584,13 @@ mau({id:'quyen',nhom:'tc',ten:'Cửa một chiều: quyền chọn mua',co:false
  vd:'<b>Dùng cho:</b> định giá quyền chọn, cổ phiếu thưởng nhân viên · earn-out và quyền mua thêm trong hợp đồng M&A · quyền chọn thực (mở rộng dự án).',
  D:{s:120},keo:[['s','Giá tài sản lúc đáo hạn',50,150,5]],
  ve(S){const K=100,phi=8,X=v=>60+(v-50)*4.4,Y=v=>170-v*2.2,tri=Math.max(S.s-K,0),lai=tri-phi;let g='';
-  g+=P(`M60 ${Y(0)} H${X(150)}`,{sw:1.5})+P(`M60 ${Y(-10)} V${Y(50)}`,{sw:1.5});for(let v=50;v<=150;v+=25)g+=T(X(v),214,v,{fs:12.5,c:G3});
+  g+=P(`M60 ${Y(0)} H${X(150)}`,{sw:1.5})+P(`M60 ${Y(-10)} V${Y(50)}`,{sw:1.5});for(let v=50;v<=150;v+=25)g+=T(X(v),214,v,{fs:13.5,c:G3});
   g+=P(`M${X(50)} ${Y(0)} H${X(K)} L${X(150)} ${Y(50)}`,{s:G3,sw:2,da:'6 4'})+P(`M${X(50)} ${Y(-phi)} H${X(K)} L${X(150)} ${Y(50-phi)}`,{s:DAM,sw:3});
   const goc=S.s>K?Math.min(75,(S.s-K)*3):0,a=goc*Math.PI/180;g+=P(`M${X(K)} ${Y(0)} L${X(K)+38*Math.sin(a)} ${Y(0)-38*Math.cos(a)}`,{sw:5,s:INK})+Cc(X(K),Y(0),5,{f:INK});
   g+=Cc(X(S.s),Y(lai),8,{f:BL})+T(X(S.s)+(S.s>130?-12:12),Y(lai)-12,(lai>=0?'lãi ':'lỗ ')+f0(Math.abs(lai)),{a:S.s>130?'end':'start',fw:700,fs:14,halo:1});
-  g+=P('M60 28 H84',{s:G3,sw:2,da:'6 4'})+T(90,33,'giá trị quyền lúc đáo hạn = max(giá − 100, 0)',{a:'start',fs:12.5})+P('M60 48 H84',{s:DAM,sw:3})+T(90,53,'lãi sau khi trừ phí 8',{a:'start',fs:12.5});
-  g+=T(X(K),Y(0)-46,'giá thực hiện 100',{fs:12.5,fw:700,halo:1})+T(60,240,'Dưới 100: bỏ quyền, chỉ mất phí 8 · trên 100: lãi = giá − 100 − 8',{a:'start',fs:13.5,fw:700});
-  g+=T(60,262,'thanh ngang ở giá 100 là cánh cửa: chỉ mở về một phía',{a:'start',fs:12.5,c:G3});return g}});
+  g+=P('M60 28 H84',{s:G3,sw:2,da:'6 4'})+T(90,33,'giá trị quyền lúc đáo hạn = max(giá − 100, 0)',{a:'start',fs:13.5})+P('M60 48 H84',{s:DAM,sw:3})+T(90,53,'lãi sau khi trừ phí 8',{a:'start',fs:13.5});
+  g+=T(X(K),Y(0)-46,'giá thực hiện 100',{fs:13.5,fw:700,halo:1})+T(60,240,'Dưới 100: bỏ quyền, chỉ mất phí 8 · trên 100: lãi = giá − 100 − 8',{a:'start',fs:13.5,fw:700});
+  g+=T(60,262,'thanh ngang ở giá 100 là cánh cửa: chỉ mở về một phía',{a:'start',fs:13.5,c:G3});return g}});
 
 /* =================== M&A =================== */
 mau({id:'conghuong',nhom:'ma',ten:'Chia phần cộng hưởng: trả bao nhiêu là vừa',co:false,vb:'0 0 640 300',
@@ -572,13 +601,13 @@ mau({id:'conghuong',nhom:'ma',ten:'Chia phần cộng hưởng: trả bao nhiêu
  ve(S){const k=3.4,x0=40,X=v=>x0+v*k,cost=10,max=100+S.s-cost,gia=100+S.p;let g='';
   g+=R(x0,70,100*k,56,{f:G2,rx:3})+T(X(50),104,'giá trị độc lập 100',{fw:700});
   g+=R(X(100),70,(S.s-cost)*k,56,{f:BL2,rx:3})+R(X(max),70,cost*k,56,{f:SOC,rx:3});
-  if((S.s-cost)*k>110)g+=T(X(100+(S.s-cost)/2),104,'cộng hưởng ròng '+f0(S.s-cost),{fs:13,fw:700});
-  g+=T(X(max+cost/2),146,'chi phí hợp nhất 10',{fs:12.5,c:G3});
+  if((S.s-cost)*k>110)g+=T(X(100+(S.s-cost)/2),104,'cộng hưởng ròng '+f0(S.s-cost),{fs:13.5,fw:700});
+  g+=T(X(max+cost/2),146,'chi phí hợp nhất 10',{fs:13.5,c:G3});
   g+=P(`M${X(max)} 58 V138`,{s:DAM,sw:2,da:'5 4'})+P(`M${X(gia)} 50 V138`,{sw:3})+T(X(gia),42,'giá trả '+f0(gia),{fw:700,fs:14,halo:1});
-  g+=T(X(max),164,'giá tối đa '+f0(max),{fs:12.5,c:DAM,fw:700});
+  g+=T(X(max),164,'giá tối đa '+f0(max),{fs:13.5,c:DAM,fw:700});
   if(S.p>0.5)g+=NGOAC(X(100),X(gia),190,'bên bán nhận '+f0(S.p));
   if(gia<max-0.5)g+=NGOAC(X(gia),X(max),236,'người mua giữ '+f0(max-gia),{tc:DAM});
-  else if(gia>max+0.5)g+=R(X(max),226,(gia-max)*k,14,{f:SOC,rx:2,sw:1.5})+T(X((max+gia)/2),258,'mất '+f0(gia-max),{fs:13,fw:700});
+  else if(gia>max+0.5)g+=R(X(max),226,(gia-max)*k,14,{f:SOC,rx:2,sw:1.5})+T(X((max+gia)/2),258,'mất '+f0(gia-max),{fs:13.5,fw:700});
   g+=T(320,290,gia<=max?'Người mua giữ '+f0(max-gia)+' / '+f0(S.s-cost)+' cộng hưởng ròng':'Trả quá giá tối đa '+f0(gia-max)+': thương vụ làm mất giá trị của người mua',{fw:700,fs:14.5,c:gia<=max?DAM:INK});return g}});
 
 mau({id:'earnout',nhom:'ma',ten:'Cửa xả earn-out: trả thêm khi đạt kết quả',co:false,vb:'0 0 640 280',
@@ -587,14 +616,14 @@ mau({id:'earnout',nhom:'ma',ten:'Cửa xả earn-out: trả thêm khi đạt k�
  vd:'<b>Dùng cho:</b> thu hẹp khoảng cách giá mua bán · định giá khoản earn-out (IFRS 3: khoản trả thêm có điều kiện ghi theo giá trị hợp lý) · giữ chân chủ cũ.',
  D:{e:100},keo:[['e','EBITDA thực tế năm sau',60,140,5]],
  ve(S){const X=v=>60+(v-60)*4,Y=v=>230-v*3.5,tra=kep((S.e-80)/40,0,1)*40;let g='';
-  g+=P(`M60 230 H380`)+P('M60 230 V80');for(let v=60;v<=140;v+=20)g+=P(`M${X(v)} 230 V236`)+T(X(v),252,v,{fs:12.5,c:G3});
-  g+=T(380,268,'EBITDA thực tế',{a:'end',fs:12.5,c:G3})+T(66,86,'trả thêm',{a:'start',fs:12.5,c:G3});
+  g+=P(`M60 230 H380`)+P('M60 230 V80');for(let v=60;v<=140;v+=20)g+=P(`M${X(v)} 230 V236`)+T(X(v),252,v,{fs:13.5,c:G3});
+  g+=T(380,268,'EBITDA thực tế',{a:'end',fs:13.5,c:G3})+T(66,86,'trả thêm',{a:'start',fs:13.5,c:G3});
   g+=P(`M60 ${Y(0)} H${X(80)} L${X(120)} ${Y(40)} H380`,{s:DAM,sw:3});
-  g+=T(X(70),Y(0)-8,'không trả',{fs:12.5,c:G3})+T(X(130),Y(40)-10,'trần 40',{fs:12.5,c:G3});
+  g+=T(X(70),Y(0)-8,'không trả',{fs:13.5,c:G3})+T(X(130),Y(40)-10,'trần 40',{fs:13.5,c:G3});
   g+=P(`M${X(S.e)} 230 V${Y(tra)} H60`,{s:G3,sw:1.2,da:'4 4'})+Cc(X(S.e),Y(tra),8,{f:BL});
-  g+=T(220,36,'EBITDA '+f0(S.e)+' → trả thêm '+f0(tra),{fw:700,fs:16,c:DAM})+T(220,58,'dưới 80: 0 · tăng đều tới 40 ở mức 120 · không quá 40',{fs:12.5,c:G3});
-  const k=0.6;g+=R(470,230-200*k,90,200*k,{f:G2,rx:3})+T(515,230-100*k+5,'trả ngay 200',{fs:13,fw:700});
-  if(tra>0)g+=R(470,230-(200+tra)*k,90,tra*k,{f:BL,rx:3});g+=T(515,230-(200+tra)*k-8,'+ earn-out '+f0(tra),{fs:13,fw:700,c:DAM});
+  g+=T(220,36,'EBITDA '+f0(S.e)+' → trả thêm '+f0(tra),{fw:700,fs:16,c:DAM})+T(220,58,'dưới 80: 0 · tăng đều tới 40 ở mức 120 · không quá 40',{fs:13.5,c:G3});
+  const k=0.6;g+=R(470,230-200*k,90,200*k,{f:G2,rx:3})+T(515,230-100*k+5,'trả ngay 200',{fs:13.5,fw:700});
+  if(tra>0)g+=R(470,230-(200+tra)*k,90,tra*k,{f:BL,rx:3});g+=T(515,230-(200+tra)*k-8,'+ earn-out '+f0(tra),{fs:13.5,fw:700,c:DAM});
   g+=T(515,252,'tổng giá '+f0(200+tra),{fw:700,fs:14});return g}});
 
 mau({id:'lockedbox',nhom:'ma',ten:'Két khoá sổ: giá chốt từ trước, rò rỉ phải hoàn',co:false,vb:'0 0 640 300',
@@ -606,11 +635,11 @@ mau({id:'lockedbox',nhom:'ma',ten:'Két khoá sổ: giá chốt từ trước, r
   g+=T(170,40,'Két vốn chủ của công ty',{fw:700});g+=R(80,52,180,y0-52,{f:W});
   g+=E('rect',{x:82,y:y0-Math.min(300,muc)*k,width:176,height:Math.min(300,muc)*k-1,fill:G2});
   if(muc>300)g+=E('rect',{x:82,y:y0-muc*k,width:176,height:(muc-300)*k,fill:BL2});
-  g+=P(`M80 ${y0-300*k} H260`,{s:INK,sw:1.5,da:'6 4'})+T(268,y0-300*k+4,'vạch chốt 300',{a:'start',fs:12.5,c:G3});
-  g+=T(170,y0-50,f0(muc),{fw:700,fs:22});g+=T(170,y0-28,'trong két lúc hoàn tất',{fs:12.5});
+  g+=P(`M80 ${y0-300*k} H260`,{s:INK,sw:1.5,da:'6 4'})+T(268,y0-300*k+4,'vạch chốt 300',{a:'start',fs:13.5,c:G3});
+  g+=T(170,y0-50,f0(muc),{fw:700,fs:22});g+=T(170,y0-28,'trong két lúc hoàn tất',{fs:13.5});
   g+=pipe(`M260 ${y0-14} H330 V${y0-60} H385`,S.lk>0,8);
   g+=R(385,y0-84,100,84,{f:W})+E('rect',{x:387,y:y0-S.lk*1.5,width:96,height:Math.max(0,S.lk*1.5-1),fill:SOC});
-  g+=T(435,y0-92,'rò rỉ '+f0(S.lk),{fw:700,fs:14});g+=T(268,y0-300*k-16,'lãi '+f0(S.m)+' tháng: +'+f0(lai),{a:'start',fs:12.5,c:DAM,fw:700});
+  g+=T(435,y0-92,'rò rỉ '+f0(S.lk),{fw:700,fs:14});g+=T(268,y0-300*k-16,'lãi '+f0(S.m)+' tháng: +'+f0(lai),{a:'start',fs:13.5,c:DAM,fw:700});
   g+=T(20,270,'Giá trả = 300, cố định từ ngày khoá sổ; lãi +'+f0(lai)+' sau ngày đó thuộc người mua',{a:'start',fs:13.5,fw:700});
   g+=T(20,290,S.lk>0?'Rò rỉ '+f0(S.lk)+' bị trừ lại đồng-đổi-đồng — người mua thu đủ 300 + '+f0(lai)+' = '+f0(300+lai):'Không rò rỉ: người mua nhận đủ két '+f0(300+lai),{a:'start',fs:13.5,c:DAM});
   return g}});
@@ -624,10 +653,10 @@ mau({id:'tichluy',nhom:'ma',ten:'Cái bánh và số miếng: EPS tăng hay gi�
   const banh=(cx,cy,e,n,phan)=>{const r=Math.sqrt(e)*8;let s=Cc(cx,cy,r,{f:G2});if(phan){const a=2*Math.PI*phan/e;s+=E('path',{d:`M${cx} ${cy} L${cx} ${cy-r} A${r} ${r} 0 ${a>Math.PI?1:0} 1 ${cx+r*Math.sin(a)} ${cy-r*Math.cos(a)} Z`,fill:BL2,stroke:INK,'stroke-width':1.5})}
    const m=n/10;for(let i=0;i<Math.floor(m);i++){const a=2*Math.PI*i/m;s+=P(`M${cx} ${cy} L${cx+r*Math.sin(a)} ${cy-r*Math.cos(a)}`,{s:INK,sw:1})}return s};
   g+=banh(120,140,E1,N1,0)+banh(320,140,E1+E2,N,E2);
-  g+=T(120,250,'trước: lợi nhuận 100',{fs:13,fw:700})+T(120,268,'chia 100 cổ phần',{fs:12.5,c:G3})+T(320,250,'sau: lợi nhuận 120',{fs:13,fw:700})+T(320,268,'chia '+f0(N)+' cổ phần (+'+f0(moi)+' phát hành)',{fs:12.5,c:G3});
+  g+=T(120,250,'trước: lợi nhuận 100',{fs:13.5,fw:700})+T(120,268,'chia 100 cổ phần',{fs:13.5,c:G3})+T(320,250,'sau: lợi nhuận 120',{fs:13.5,fw:700})+T(320,268,'chia '+f0(N)+' cổ phần (+'+f0(moi)+' phát hành)',{fs:13.5,c:G3});
   const kb=120,y0=230;g+=P(`M450 ${y0-kb} H630`,{s:G3,da:'5 4',sw:1.5});
   g+=R(460,y0-kb,60,kb,{f:G2,rx:3})+T(490,y0-kb-8,fd(1,2),{fw:700})+R(550,y0-eps*kb,60,eps*kb,{f:eps>=1?BL:SOC,rx:3})+T(580,y0-eps*kb-8,fd(eps,2),{fw:700,c:eps>=1?DAM:INK,halo:1});
-  g+=T(490,y0+18,'EPS trước',{fs:12.5,c:G3})+T(580,y0+18,'EPS sau',{fs:12.5,c:G3});
+  g+=T(490,y0+18,'EPS trước',{fs:13.5,c:G3})+T(580,y0+18,'EPS sau',{fs:13.5,c:G3});
   g+=T(320,28,'Trả P/E '+f0(S.pe)+(S.pe<pem?' < ':S.pe>pem?' > ':' = ')+'P/E của mình 15 → EPS '+(eps>=1.0005?'tăng ':eps<=0.9995?'giảm ':'không đổi ')+pc(Math.abs(eps-1)),{fw:700,fs:15,c:eps>=1?DAM:INK});return g}});
 
 mau({id:'lbo',nhom:'ma',ten:'Cột vốn LBO: nợ tan dần, vốn chủ lớn lên',co:false,vb:'0 0 640 300',
@@ -638,12 +667,12 @@ mau({id:'lbo',nhom:'ma',ten:'Cột vốn LBO: nợ tan dần, vốn chủ lớn 
  ve(S){let no=S.lev*100,tien=0;const ev0=800,vc0=ev0-no,nos=[no];let eb=100;
   for(let t=1;t<=5;t++){eb*=1.05;const fcf=0.5*eb,lai=0.08*no,tra=Math.max(0,Math.min(no,fcf-lai));no-=tra;tien+=fcf-lai-tra;nos.push(no)}
   const evx=S.ex*eb,vcx=evx-no+tien,moic=vcx/vc0,irr=Math.pow(moic,1/5)-1,k=0.18,y0=265,Y=v=>y0-v*k;let g='';
-  const cot=(x,w,n,v,ten)=>{let s=R(x,Y(n),w,n*k,{f:G2,rx:2});if(v>0)s+=R(x,Y(n+v),w,v*k,{f:BL,rx:2});if(n*k>26&&w>60)s+=T(x+w/2,Y(n/2)+5,'nợ '+f0(n),{fs:13,fw:700});
-   if(v*k>26&&w>60)s+=T(x+w/2,Y(n+v/2)+5,'vốn '+f0(v),{fs:13,fw:700});return s+T(x+w/2,y0+18,ten,{fs:12.5,fw:700})};
+  const cot=(x,w,n,v,ten)=>{let s=R(x,Y(n),w,n*k,{f:G2,rx:2});if(v>0)s+=R(x,Y(n+v),w,v*k,{f:BL,rx:2});if(n*k>26&&w>60)s+=T(x+w/2,Y(n/2)+5,'nợ '+f0(n),{fs:13.5,fw:700});
+   if(v*k>26&&w>60)s+=T(x+w/2,Y(n+v/2)+5,'vốn '+f0(v),{fs:13.5,fw:700});return s+T(x+w/2,y0+18,ten,{fs:13.5,fw:700})};
   g+=P(`M20 ${y0} H470`)+cot(40,80,nos[0],vc0,'Lúc mua');for(let t=1;t<=4;t++)g+=cot(150+(t-1)*50,30,nos[t],0,'Năm '+t);g+=cot(370,90,no,vcx,'Lúc bán');
-  g+=T(80,Y(ev0)-8,'giá '+f0(ev0),{fs:12.5,c:G3})+T(415,Y(no+vcx)-8,'giá '+f0(evx),{fs:12.5,c:G3});
-  g+=T(485,70,'Vốn chủ ×'+f1(moic),{a:'start',fw:700,fs:19,c:DAM})+T(485,96,'IRR '+pc(irr)+' / năm',{a:'start',fw:700,fs:15})+T(485,120,'trong 5 năm',{a:'start',fs:12.5,c:G3});
-  g+=T(485,160,'giả định:',{a:'start',fs:12.5,c:G3,fw:700})+T(485,178,'mua 8x EBITDA 100',{a:'start',fs:12.5,c:G3})+T(485,196,'EBITDA tăng 5% / năm',{a:'start',fs:12.5,c:G3})+T(485,214,'50% EBITDA thành tiền',{a:'start',fs:12.5,c:G3})+T(485,232,'lãi vay 8%',{a:'start',fs:12.5,c:G3})+T(485,250,'tiền dư trả nợ gốc',{a:'start',fs:12.5,c:G3});
+  g+=T(80,Y(ev0)-8,'giá '+f0(ev0),{fs:13.5,c:G3})+T(415,Y(no+vcx)-8,'giá '+f0(evx),{fs:13.5,c:G3});
+  g+=T(485,70,'Vốn chủ ×'+f1(moic),{a:'start',fw:700,fs:19,c:DAM})+T(485,96,'IRR '+pc(irr)+' / năm',{a:'start',fw:700,fs:15})+T(485,120,'trong 5 năm',{a:'start',fs:13.5,c:G3});
+  g+=T(485,160,'giả định:',{a:'start',fs:13.5,c:G3,fw:700})+T(485,178,'mua 8x EBITDA 100',{a:'start',fs:13.5,c:G3})+T(485,196,'EBITDA tăng 5% / năm',{a:'start',fs:13.5,c:G3})+T(485,214,'50% EBITDA thành tiền',{a:'start',fs:13.5,c:G3})+T(485,232,'lãi vay 8%',{a:'start',fs:13.5,c:G3})+T(485,250,'tiền dư trả nợ gốc',{a:'start',fs:13.5,c:G3});
   return g}});
 
 mau({id:'thoathuan',nhom:'ma',ten:'Vùng thoả thuận: hai bên có gặp nhau không',co:false,vb:'0 0 640 270',
@@ -656,7 +685,7 @@ mau({id:'thoathuan',nhom:'ma',ten:'Vùng thoả thuận: hai bên có gặp nhau
   g+=R(X(S.ban),60,600-X(S.ban),36,{f:G2,rx:4})+MUI(X(S.ban)+30,78,X(S.ban)+4,78,{sw:2,h:8})+(S.ban>480?T(X(S.ban)-10,83,'bên bán: từ '+f0(S.ban),{a:'end',fs:13.5,fw:700,halo:1}):T(X(S.ban)+38,83,'bên bán: từ '+f0(S.ban),{a:'start',fs:13.5,fw:700,halo:1}));
   g+=R(40,136,X(S.mua)-40,36,{f:BL2,rx:4})+MUI(X(S.mua)-30,154,X(S.mua)-4,154,{sw:2,h:8})+T(48,159,'bên mua: đến '+f0(S.mua),{a:'start',fs:13.5,fw:700,halo:1});
   if(S.ban>S.mua)g+=R(X(S.mua),104,X(S.ban)-X(S.mua),24,{f:SOC,rx:3,sw:1.5});
-  g+=P(`M${X(250)} 204 H${X(650)}`);for(let v=250;v<=650;v+=50)g+=P(`M${X(v)} 204 V210`)+T(X(v),226,v,{fs:12.5,c:G3});
+  g+=P(`M${X(250)} 204 H${X(650)}`);for(let v=250;v<=650;v+=50)g+=P(`M${X(v)} 204 V210`)+T(X(v),226,v,{fs:13.5,c:G3});
   g+=T(320,256,S.mua>S.ban?'Chốt được trong '+f0(S.ban)+' – '+f0(S.mua)+': ai đàm phán giỏi hơn lấy phần lớn khoảng này':'Hở '+f0(S.ban-S.mua)+': không có giá nào hai bên cùng chịu — đổi cấu trúc hoặc dừng',{fw:700,fs:14,c:S.mua>S.ban?DAM:INK});return g}});
 
 mau({id:'thuoc',nhom:'ma',ten:'Thước dải giá trị: các phương pháp chồng nhau',co:false,vb:'0 0 640 270',
@@ -665,11 +694,11 @@ mau({id:'thuoc',nhom:'ma',ten:'Thước dải giá trị: các phương pháp ch
  vd:'<b>Dùng cho:</b> football field (DCF, công ty so sánh, giao dịch) · khoảng giá trị trong báo cáo định giá · đối chiếu kết quả các phương pháp.',
  D:{a:0},keo:[['a','Dịch khoảng DCF',-80,80,5]],
  ve(S){const x=v=>150+(v-250)*1.12;const ds=[['DCF',360+S.a,470+S.a],['Công ty so sánh',400,520],['Giao dịch',430,560]];let g='';
-  for(let v=250;v<=650;v+=50)g+=P(`M${x(v)} 210 V218`)+T(x(v),236,v,{c:G3,fs:12.5});g+=P(`M${x(250)} 210 H${x(650)}`);
+  for(let v=250;v<=650;v+=50)g+=P(`M${x(v)} 210 V218`)+T(x(v),236,v,{c:G3,fs:13.5});g+=P(`M${x(250)} 210 H${x(650)}`);
   const lo=Math.max(...ds.map(d=>d[1])),hi=Math.min(...ds.map(d=>d[2]));
   if(hi>lo)g+=R(x(lo),20,x(hi)-x(lo),190,{f:NHAT,s:BL,sw:1.5,rx:4})+T((x(lo)+x(hi))/2,258,'vùng chồng nhau '+f0(lo)+' – '+f0(hi),{fw:700,c:DAM});
   else g+=T(390,258,'không chồng nhau: phải giải thích chênh lệch',{fw:700});
-  ds.forEach((d,i)=>{const y=40+i*56;g+=R(x(d[1]),y,x(d[2])-x(d[1]),30,{f:i?BL2:BL,rx:4})+T(140,y+20,d[0],{a:'end',fw:700,fs:13.5})+T(x(d[2])+6,y+20,f0(d[1])+'–'+f0(d[2]),{a:'start',c:G3,fs:12.5})});
+  ds.forEach((d,i)=>{const y=40+i*56;g+=R(x(d[1]),y,x(d[2])-x(d[1]),30,{f:i?BL2:BL,rx:4})+T(140,y+20,d[0],{a:'end',fw:700,fs:13.5})+T(x(d[2])+6,y+20,f0(d[1])+'–'+f0(d[2]),{a:'start',c:G3,fs:13.5})});
   return g}});
 
 const CTY=Array.from({length:42},(_,i)=>({x:50+(i%14)*34,nganh:i%5!==0,quymo:(i*7)%11>3,dulieu:(i*13)%9>1}));
@@ -694,9 +723,9 @@ mau({id:'cat',nhom:'ma',ten:'Cắt khối: phần còn lại là thứ cần tì
   g+=P(`M${x0} 40 H${x0+gia*k}`,{s:G3})+P(`M${x0} 34 V46 M${x0+gia*k} 34 V46`,{s:G3})+T(x0+gia*k/2,30,'Giá mua 400',{fw:700});
   g+=lat(ts,'tài sản thuần',G2)+lat(S.tm,'thương hiệu',BL2)+lat(S.kh,'khách hàng',BL2)+lat(cn,'công nghệ',BL2);
   if(gw>=0)g+=lat(gw,'lợi thế thương mại',BL);else g+=P(`M${x0+gia*k} 46 V156`,{sw:2.5,da:'6 4'})+R(x0+gia*k,152,-gw*k,8,{f:SOC,rx:2,sw:1});
-  let lx=x0;nhan.forEach(([ten,mau])=>{const w=ten.length*7.2+22;g+=R(lx,172,14,14,{f:mau,rx:3,sw:1.5})+T(lx+20,184,ten,{a:'start',fs:12.5});lx+=w});
+  let lx=x0;nhan.forEach(([ten,mau])=>{const w=ten.length*7.2+22;g+=R(lx,172,14,14,{f:mau,rx:3,sw:1.5})+T(lx+20,184,ten,{a:'start',fs:13.5});lx+=w});
   g+=T(320,220,gw>=0?'Lợi thế thương mại = phần dư '+f0(gw):'Vượt giá mua '+f0(-gw)+': mua rẻ — soát lại toàn bộ rồi mới ghi lãi',{fw:700,fs:16,c:gw>=0?DAM:INK});
-  g+=T(320,244,'kéo tài sản vô hình lên thì phần dư co lại — lợi thế thương mại không đo trực tiếp',{c:G3,fs:13});return g}});
+  g+=T(320,244,'kéo tài sản vô hình lên thì phần dư co lại — lợi thế thương mại không đo trực tiếp',{c:G3,fs:13.5});return g}});
 
 mau({id:'thac',nhom:'ma',ten:'Thác nhiều bậc: chia lợi nhuận quỹ đầu tư',co:false,vb:'0 0 640 295',
  hop:'<b>Ý cần giảng:</b> tiền quỹ thu về chảy lần lượt qua từng bậc: trả vốn cho nhà đầu tư, trả lợi nhuận ưu tiên, bù cho người quản lý, rồi mới chia 80 / 20.',
@@ -705,14 +734,14 @@ mau({id:'thac',nhom:'ma',ten:'Thác nhiều bậc: chia lợi nhuận quỹ đ�
  D:{x:200},keo:[['x','Tổng tiền quỹ thu về',50,300,10]],
  ve(S){const x=S.x,t1=Math.min(x,100),t2=Math.min(Math.max(x-100,0),40),t3=Math.min(Math.max(x-140,0),10),r=Math.max(x-150,0),lp=t1+t2+0.8*r,gp=t3+0.2*r;let g='';
   const be=(x0,w,yb,cap,v,mau)=>R(x0,yb-cap,w,cap,{f:W,rx:2})+E('rect',{x:x0+2,y:yb-v,width:w-4,height:Math.max(0,v-1),fill:mau});
-  g+=pipe('M20 30 H90 V58',x>0,8)+be(30,120,160,100,t1,BL2)+T(90,80,'1 · trả vốn LP',{fw:700,fs:13})+T(90,98,f0(t1)+' / 100',{fs:12.5});
-  g+=pipe('M150 66 H230 V158',x>100,8)+be(190,80,200,40,t2,BL2)+T(230,218,'2 · ưu tiên',{fw:700,fs:13})+T(230,234,f0(t2)+' / 40',{fs:12.5});
-  g+=pipe('M270 166 H340 V218',x>140,8)+be(310,60,232,12,t3,BL)+T(340,250,'3 · bù GP',{fw:700,fs:13})+T(340,266,f0(t3)+' / 10',{fs:12.5});
+  g+=pipe('M20 30 H90 V58',x>0,8)+be(30,120,160,100,t1,BL2)+T(90,80,'1 · trả vốn LP',{fw:700,fs:13.5})+T(90,98,f0(t1)+' / 100',{fs:13.5});
+  g+=pipe('M150 66 H230 V158',x>100,8)+be(190,80,200,40,t2,BL2)+T(230,218,'2 · ưu tiên',{fw:700,fs:13.5})+T(230,234,f0(t2)+' / 40',{fs:13.5});
+  g+=pipe('M270 166 H340 V218',x>140,8)+be(310,60,232,12,t3,BL)+T(340,250,'3 · bù GP',{fw:700,fs:13.5})+T(340,266,f0(t3)+' / 10',{fs:13.5});
   g+=pipe('M370 226 H390 V112 H455 V128',r>0,8)+pipe('M455 112 H560 V218',r>0,8);
-  g+=be(410,90,250,120,0.8*r,BL2)+be(530,60,250,30,0.2*r,BL)+T(500,98,'4 · phần còn lại chia 80 / 20',{fw:700,fs:13,halo:1});
-  g+=T(455,244,'LP '+f0(0.8*r),{fw:700,fs:13})+T(560,268,'GP '+f0(0.2*r),{fw:700,fs:13});
+  g+=be(410,90,250,120,0.8*r,BL2)+be(530,60,250,30,0.2*r,BL)+T(500,98,'4 · phần còn lại chia 80 / 20',{fw:700,fs:13.5,halo:1});
+  g+=T(455,244,'LP '+f0(0.8*r),{fw:700,fs:13.5})+T(560,268,'GP '+f0(0.2*r),{fw:700,fs:13.5});
   g+=T(630,30,'LP nhận '+f0(lp)+' · GP nhận '+f0(gp)+(x>100?' ('+pc(gp/(x-100))+' lợi nhuận)':''),{a:'end',fw:700,fs:14,c:DAM});
-  g+=T(20,290,'giả định: LP góp 100, ưu tiên 8% / năm × 5 năm tính đơn = 40',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(20,290,'giả định: LP góp 100, ưu tiên 8% / năm × 5 năm tính đơn = 40',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'peg',nhom:'ma',ten:'Ống đong vốn lưu động chuẩn',co:false,vb:'0 0 640 296',
  hop:'<b>Ý cần giảng:</b> giá chốt giả định công ty giao kèm một mức vốn lưu động "bình thường"; giao thiếu thì trừ giá, giao dư thì cộng giá — đồng đổi đồng.',
@@ -724,13 +753,13 @@ mau({id:'peg',nhom:'ma',ten:'Ống đong vốn lưu động chuẩn',co:false,vb
   g+=E('rect',{x:82,y:Yo(Math.min(S.nwc,peg)),width:96,height:Math.min(S.nwc,peg)*k-1,fill:BL2});
   if(dc>0)g+=E('rect',{x:82,y:Yo(S.nwc),width:96,height:dc*k,fill:BL});if(dc<0)g+=E('rect',{x:82,y:Yo(peg),width:96,height:-dc*k,fill:SOC});
   for(let v=10;v<=70;v+=10)g+=P(`M80 ${Yo(v)} H90`,{sw:1.2});
-  g+=P(`M70 ${Yo(peg)} H192`,{sw:2,da:'6 4'})+T(196,Yo(peg)+4,'chuẩn 50',{a:'start',fs:12.5,fw:700});
+  g+=P(`M70 ${Yo(peg)} H192`,{sw:2,da:'6 4'})+T(196,Yo(peg)+4,'chuẩn 50',{a:'start',fs:13.5,fw:700});
   g+=T(130,272,'thực tế '+f0(S.nwc)+(dc<0?' — thiếu '+f0(-dc):dc>0?' — dư '+f0(dc):''),{fw:700,fs:13.5,c:dc>=0?DAM:INK});
   const kk=0.4,Yb=v=>yb-v*kk,ct=[[270,'Giá trị DN',500,0,G2],[360,'Trừ nợ ròng',100,400,G1],[450,'Vốn lưu động',Math.abs(dc),dc<0?400+dc:400,dc<0?SOC:BL],[540,'Giá cổ phần',gia,0,BL2]];
-  ct.forEach(([x,ten,h,day,f],i)=>{if(h>0)g+=R(x,Yb(day+h),70,h*kk,{f,rx:2,sw:1.5});g+=T(x+35,yb+18,ten,{fs:12.5,fw:700});
-   g+=T(x+35,Yb(day+h)-7,(i===1?'−':i===2?(dc>=0?'+':'−'):'')+f0(h),{fs:13,fw:700,halo:1})});
+  ct.forEach(([x,ten,h,day,f],i)=>{if(h>0)g+=R(x,Yb(day+h),70,h*kk,{f,rx:2,sw:1.5});g+=T(x+35,yb+18,ten,{fs:13.5,fw:700});
+   g+=T(x+35,Yb(day+h)-7,(i===1?'−':i===2?(dc>=0?'+':'−'):'')+f0(h),{fs:13.5,fw:700,halo:1})});
   g+=P(`M260 ${yb} H620`)+P(`M340 ${Yb(500)} H360 M430 ${Yb(400)} H450 M520 ${Yb(gia)} H540`,{s:G3,da:'3 3',sw:1.2});
-  g+=T(445,20,'giá cổ phần '+f0(gia),{fw:700,fs:15,c:DAM})+T(260,288,'giá trị DN 500, nợ ròng 100: số minh hoạ',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(445,20,'giá cổ phần '+f0(gia),{fw:700,fs:15,c:DAM})+T(260,288,'giá trị DN 500, nợ ròng 100: số minh hoạ',{a:'start',fs:13.5,c:G3});return g}});
 
 /* =================== PHÂN TÍCH NGÀNH =================== */
 mau({id:'porter',nhom:'nganh',ten:'Hộp bị ép năm phía: sức hấp dẫn của ngành',co:false,vb:'0 0 640 300',
@@ -743,8 +772,8 @@ mau({id:'porter',nhom:'nganh',ten:'Hộp bị ép năm phía: sức hấp dẫn 
   const mt=(x1,y1,x2,y2,v)=>v>0?MUI(x1,y1,x2,y2,{sw:2+v*2.2,h:9+v*2,s:INK}):P(`M${x1} ${y1} L${x2} ${y2}`,{s:G2,da:'4 4',sw:1.5});
   g+=mt(30,cy,cx-h-6,cy,S.ncc)+mt(610,cy,cx+h+6,cy,S.kh)+mt(cx,34,cx-0,cy-h-6,S.moi)+mt(cx,272,cx,cy+h+6,S.tt);
   g+=T(24,cy-16,'Nhà cung cấp',{a:'start',fs:13.5,fw:700})+T(616,cy-16,'Khách hàng',{a:'end',fs:13.5,fw:700})+T(cx+14,26,'Đối thủ mới',{a:'start',fs:13.5,fw:700})+T(cx+14,292,'Sản phẩm thay thế',{a:'start',fs:13.5,fw:700});
-  g+=T(616,40,'sức ép trung bình '+f1(tb)+' / 5',{a:'end',fw:700,fs:15,c:DAM})+T(616,60,'hộp càng nhỏ, ngành càng kém hấp dẫn',{a:'end',fs:12.5,c:G3});
-  g+=T(24,272,'viền gạch = cạnh tranh nội ngành',{a:'start',fs:12.5,c:G3})+T(24,290,'mũi tên dày = lực mạnh',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(616,40,'sức ép trung bình '+f1(tb)+' / 5',{a:'end',fw:700,fs:15,c:DAM})+T(616,60,'hộp càng nhỏ, ngành càng kém hấp dẫn',{a:'end',fs:13.5,c:G3});
+  g+=T(24,272,'viền gạch = cạnh tranh nội ngành',{a:'start',fs:13.5,c:G3})+T(24,290,'mũi tên dày = lực mạnh',{a:'start',fs:13.5,c:G3});return g}});
 
 const NM=[[120,40],[90,48],[150,55],[80,62],[110,70],[70,82],[100,95],[60,115]];
 mau({id:'chiphi',nhom:'nganh',ten:'Bậc thang chi phí ngành: ai định giá',co:false,vb:'0 0 640 300',
@@ -758,7 +787,7 @@ mau({id:'chiphi',nhom:'nganh',ten:'Bậc thang chi phí ngành: ai định giá'
    else g+=R(x,Y(cp),w,cp*ky,{f:G1,rx:2,sw:1.5,da:'4 3'});x+=w;c+=cs});
   const xc=x0+S.cau*kx;g+=P(`M${x0} ${y0} H${x0+780*kx+6}`)+P(`M${x0} ${Y(gia)} H${x0+780*kx}`,{sw:1.8,da:'7 5'})+T(x0+780*kx,Y(gia)-7,'giá = '+f0(gia),{a:'end',fw:700,fs:14,halo:1});
   g+=P(`M${xc} 40 V${y0}`,{s:DAM,sw:2.5})+T(kep(xc,80,560),32,'nhu cầu '+f0(S.cau),{fw:700,fs:13.5,c:DAM});
-  g+=T(x0,54,'chi phí / đơn vị',{a:'start',fs:12.5,c:G3})+T(x0+780*kx,268,'công suất cộng dồn →',{a:'end',fs:12.5,c:G3});
+  g+=T(x0,54,'chi phí / đơn vị',{a:'start',fs:13.5,c:G3})+T(x0+780*kx,268,'công suất cộng dồn →',{a:'end',fs:13.5,c:G3});
   g+=T(320,292,'Nhà máy biên (chi phí '+f0(gia)+') định giá; nhà máy rẻ hơn hưởng phần xanh đậm',{fw:700,fs:13.5});return g}});
 
 mau({id:'schu',nhom:'nganh',ten:'Đường chữ S: ngành đang ở giai đoạn nào',co:false,vb:'0 0 640 295',
@@ -768,10 +797,10 @@ mau({id:'schu',nhom:'nganh',ten:'Đường chữ S: ngành đang ở giai đoạ
  D:{t:6},keo:[['t','Năm',0,20,1]],
  ve(S){const M=t=>100/(1+Math.exp(-0.5*(t-10))),X=t=>60+t*25,Y=v=>250-v*1.9;let g='';
   const gd=[[0,5,'khởi đầu'],[5,13,'tăng trưởng nhanh'],[13,17,'chín muồi'],[17,20,'bão hoà']];
-  gd.forEach(([a,b,ten],i)=>{g+=E('rect',{x:X(a),y:46,width:X(b)-X(a),height:204,fill:i%2?W:G1});g+=T((X(a)+X(b))/2,40,ten,{fs:12.5,fw:700,c:S.t>=a&&S.t<=b?DAM:G3})});
+  gd.forEach(([a,b,ten],i)=>{g+=E('rect',{x:X(a),y:46,width:X(b)-X(a),height:204,fill:i%2?W:G1});g+=T((X(a)+X(b))/2,40,ten,{fs:13.5,fw:700,c:S.t>=a&&S.t<=b?DAM:G3})});
   let d='';for(let t=0;t<=20;t+=0.25)d+=(t?'L':'M')+X(t)+' '+Y(M(t))+' ';g+=P(d,{s:DAM,sw:3});
   const m=M(S.t),sl=0.5*m*(1-m/100),dx=1.6;g+=P(`M${X(S.t-dx)} ${Y(m-sl*dx)} L${X(S.t+dx)} ${Y(m+sl*dx)}`,{sw:2,da:'5 4'})+Cc(X(S.t),Y(m),8,{f:BL});
-  g+=P(`M60 250 H${X(20)}`);for(let t=0;t<=20;t+=5)g+=P(`M${X(t)} 250 V256`)+T(X(t),270,'năm '+t,{fs:12.5,c:G3});
+  g+=P(`M60 250 H${X(20)}`);for(let t=0;t<=20;t+=5)g+=P(`M${X(t)} 250 V256`)+T(X(t),270,'năm '+t,{fs:13.5,c:G3});
   g+=T(320,290,'Năm '+f0(S.t)+': quy mô '+f0(m)+'% mức bão hoà · đang tăng '+pc(0.5*(1-m/100))+' / năm',{fw:700,fs:14});return g}});
 
 mau({id:'tamsam',nhom:'nganh',ten:'Vòng tròn lồng nhau: thị trường thật sự với tới',co:false,vb:'0 0 640 290',
@@ -781,9 +810,9 @@ mau({id:'tamsam',nhom:'nganh',ten:'Vòng tròn lồng nhau: thị trường th�
  D:{sam:0.3,som:0.1},keo:[['sam','Phần phục vụ được (SAM / TAM)',0.1,0.8,0.05,'%'],['som','Thị phần giành được (SOM / SAM)',0.01,0.3,0.01,'%']],
  ve(S){const TAM=1000,SAM=TAM*S.sam,SOM=SAM*S.som,cx=170,yb=272,r=v=>Math.sqrt(v/1000)*120;let g='';
   const vong=(v,f)=>Cc(cx,yb-r(v),r(v),{f,sw:1.5});g+=vong(TAM,G1)+vong(SAM,BL2)+vong(SOM,BL);
-  const nhan=(v,ly,ten,phu)=>{const rr=r(v),a=-Math.PI/4,px=cx+rr*Math.cos(a),py=yb-rr+rr*Math.sin(a);return P(`M${px} ${py} L350 ${ly-5} H360`,{s:G3,sw:1.2})+Cc(px,py,3,{f:INK,sw:0})+T(366,ly,ten,{a:'start',fs:14,fw:700})+T(366,ly+18,phu,{a:'start',fs:12.5,c:G3})};
+  const nhan=(v,ly,ten,phu)=>{const rr=r(v),a=-Math.PI/4,px=cx+rr*Math.cos(a),py=yb-rr+rr*Math.sin(a);return P(`M${px} ${py} L350 ${ly-5} H360`,{s:G3,sw:1.2})+Cc(px,py,3,{f:INK,sw:0})+T(366,ly,ten,{a:'start',fs:14,fw:700})+T(366,ly+18,phu,{a:'start',fs:13.5,c:G3})};
   g+=nhan(TAM,54,'TAM '+f0(TAM)+' — cả thị trường','mọi khách có nhu cầu');g+=nhan(SAM,134,'SAM '+f0(SAM)+' — phục vụ được','= '+pc(S.sam)+' × TAM (vùng, kênh, sản phẩm)');
-  g+=nhan(SOM,214,'SOM '+f1(SOM)+' — giành được','= '+pc(S.som)+' × SAM → dùng cho dự báo');g+=T(366,272,'đơn vị minh hoạ: tỷ đồng / năm',{a:'start',fs:12.5,c:G3});return g}});
+  g+=nhan(SOM,214,'SOM '+f1(SOM)+' — giành được','= '+pc(S.som)+' × SAM → dùng cho dự báo');g+=T(366,272,'đơn vị minh hoạ: tỷ đồng / năm',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'loinhuan',nhom:'nganh',ten:'Bể lợi nhuận theo khâu: tiền nằm ở đâu',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> mỗi khâu của chuỗi giá trị có doanh thu (bề rộng) và biên lợi nhuận (chiều cao) — diện tích là lợi nhuận, khâu to chưa chắc là khâu lãi.',
@@ -791,9 +820,9 @@ mau({id:'loinhuan',nhom:'nganh',ten:'Bể lợi nhuận theo khâu: tiền nằm
  vd:'<b>Dùng cho:</b> chọn khâu để đầu tư hay mua lại · giải thích vì sao công ty tích hợp dọc · phân tích chuỗi giá trị ngành.',
  D:{m:0.08},keo:[['m','Biên lợi nhuận khâu sản xuất',0,0.3,0.01,'%']],
  ve(S){const st=[['Nguyên liệu',15,0.12],['Sản xuất',30,S.m],['Phân phối',20,0.06],['Bán lẻ',25,0.04],['Dịch vụ',10,0.25]],tong=st.reduce((a,s)=>a+s[1]*s[2],0),x0=40,kw=5.6,kh=600,y0=228;let g='',x=x0;
-  g+=T(320,26,'bề rộng = doanh thu của khâu · chiều cao = biên · diện tích = lợi nhuận',{fs:12.5,c:G3});
-  st.forEach(([ten,w,m],i)=>{const ww=w*kw,hh=m*kh;g+=R(x,y0-hh,ww,hh,{f:i===1?BL:BL2,rx:2,sw:1.5})+T(x+ww/2,y0-hh-8,pc(m),{fs:13,fw:700,halo:1})+T(x+ww/2,y0+20,ten,{fs:13,fw:700})+T(x+ww/2,y0+38,f0(tong?100*w*m/tong:0)+'% lợi nhuận',{fs:12.5,c:i===1?DAM:G3,fw:i===1?700:400});x+=ww});
-  g+=P(`M${x0} ${y0} H${x0+100*kw}`)+T(320,284,'doanh thu chia theo khâu (minh hoạ): 15% · 30% · 20% · 25% · 10%',{fs:12.5,c:G3});return g}});
+  g+=T(320,26,'bề rộng = doanh thu của khâu · chiều cao = biên · diện tích = lợi nhuận',{fs:13.5,c:G3});
+  st.forEach(([ten,w,m],i)=>{const ww=w*kw,hh=m*kh;g+=R(x,y0-hh,ww,hh,{f:i===1?BL:BL2,rx:2,sw:1.5})+T(x+ww/2,y0-hh-8,pc(m),{fs:13.5,fw:700,halo:1})+T(x+ww/2,y0+20,ten,{fs:13.5,fw:700})+T(x+ww/2,y0+38,f0(tong?100*w*m/tong:0)+'% lợi nhuận',{fs:13.5,c:i===1?DAM:G3,fw:i===1?700:400});x+=ww});
+  g+=P(`M${x0} ${y0} H${x0+100*kw}`)+T(320,284,'doanh thu chia theo khâu (minh hoạ): 15% · 30% · 20% · 25% · 10%',{fs:13.5,c:G3});return g}});
 
 const TP=[30,25,15,10,8,7,5];
 mau({id:'hhi',nhom:'nganh',ten:'Ô vuông thị phần: đo mức tập trung (HHI)',co:false,vb:'0 0 640 290',
@@ -802,13 +831,13 @@ mau({id:'hhi',nhom:'nganh',ten:'Ô vuông thị phần: đo mức tập trung (H
  vd:'<b>Dùng cho:</b> rủi ro cạnh tranh của thương vụ M&A (thông báo tập trung kinh tế) · đo mức cạnh tranh của ngành · đọc báo cáo ngành.',
  D:{gop:0},nut:[['gop','Sáp nhập A và B']],
  ve(S){const ds=S.gop>0.5?[[55,'A+B'],[15,'C'],[10,'D'],[8,'E'],[7,'F'],[5,'G']]:TP.map((v,i)=>[v,'ABCDEFG'[i]]),k=3.6,y0=250;let g='',x=30,hhi=0;
-  ds.forEach(([v,ten],i)=>{const c=v*k;hhi+=v*v;g+=R(x,y0-c,c,c,{f:i===0?BL:BL2,rx:2,sw:1.5})+(c>22?T(x+c/2,y0-c/2+5,ten,{fs:c>60?16:12.5,fw:700}):'')+T(x+c/2,y0+18,v+'%',{fs:12.5,c:G3});x+=c+8});
+  ds.forEach(([v,ten],i)=>{const c=v*k;hhi+=v*v;g+=R(x,y0-c,c,c,{f:i===0?BL:BL2,rx:2,sw:1.5})+(c>22?T(x+c/2,y0-c/2+5,ten,{fs:c>60?16:12.5,fw:700}):'')+T(x+c/2,y0+18,v+'%',{fs:13.5,c:G3});x+=c+8});
   g+=P(`M24 ${y0} H436`);
-  g+=T(450,52,'HHI = tổng (thị phần)²',{a:'start',fs:13,c:G3})+T(450,84,'HHI '+f0(hhi),{a:'start',fw:700,fs:22,c:DAM});
-  g+=T(450,108,S.gop>0.5?'tăng '+f0(hhi-1988)+' sau sáp nhập':'tổng diện tích các ô',{a:'start',fs:13,fw:S.gop>0.5?700:400,c:S.gop>0.5?INK:G3});
-  g+=T(450,146,'Nghị định 35/2020, Điều 14:',{a:'start',fs:12.5,fw:700})+T(450,164,'thị phần gộp ≥ 20%, HHI sau',{a:'start',fs:12.5,c:G3})+T(450,182,'> 1.800 và tăng ≥ 100 → phải',{a:'start',fs:12.5,c:G3})+T(450,200,'thẩm định chính thức',{a:'start',fs:12.5,c:G3});
-  g+=T(450,232,S.gop>0.5?'A+B 55% · tăng 1.500':'A+B nếu gộp: 55%',{a:'start',fs:13,fw:700,c:S.gop>0.5?INK:G3})+T(450,250,S.gop>0.5?'→ thẩm định chính thức':'',{a:'start',fs:13,fw:700});
-  g+=T(30,284,'thị phần minh hoạ; ngưỡng theo Nghị định 35/2020 (tra 16/11/2026)',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(450,52,'HHI = tổng (thị phần)²',{a:'start',fs:13.5,c:G3})+T(450,84,'HHI '+f0(hhi),{a:'start',fw:700,fs:22,c:DAM});
+  g+=T(450,108,S.gop>0.5?'tăng '+f0(hhi-1988)+' sau sáp nhập':'tổng diện tích các ô',{a:'start',fs:13.5,fw:S.gop>0.5?700:400,c:S.gop>0.5?INK:G3});
+  g+=T(450,146,'Nghị định 35/2020, Điều 14:',{a:'start',fs:13.5,fw:700})+T(450,164,'thị phần gộp ≥ 20%, HHI sau',{a:'start',fs:13.5,c:G3})+T(450,182,'> 1.800 và tăng ≥ 100 → phải',{a:'start',fs:13.5,c:G3})+T(450,200,'thẩm định chính thức',{a:'start',fs:13.5,c:G3});
+  g+=T(450,232,S.gop>0.5?'A+B 55% · tăng 1.500':'A+B nếu gộp: 55%',{a:'start',fs:13.5,fw:700,c:S.gop>0.5?INK:G3})+T(450,250,S.gop>0.5?'→ thẩm định chính thức':'',{a:'start',fs:13.5,fw:700});
+  g+=T(30,284,'thị phần minh hoạ; ngưỡng theo Nghị định 35/2020 (tra 16/11/2026)',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'bcg',nhom:'nganh',ten:'Bốn ô thị phần – tăng trưởng (ma trận BCG)',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> đặt một mảng kinh doanh theo hai câu hỏi — thị trường có tăng nhanh không, mình có mạnh hơn đối thủ không — rồi biết nên rót tiền hay rút tiền.',
@@ -821,10 +850,10 @@ mau({id:'bcg',nhom:'nganh',ten:'Bốn ô thị phần – tăng trưởng (ma tr
   g+=P('M60 250 H420 M60 250 V40',{sw:1.5});
   const q=o.find(z=>z[2]===manh&&z[3]===cao);g+=Cc(X(S.ts),Y(S.tt),18,{f:BL,sw:1.5});
   o.forEach(([ten,,m,c])=>{g+=T(m?412:68,c?60:242,ten,{a:m?'end':'start',fw:700,fs:13.5,c:(m===manh&&c===cao)?DAM:G3,halo:1})});
-  [0.2,0.5,1,2,3].forEach(v=>{g+=T(X(v),266,f1(v)+'x',{fs:12.5,c:G3})});[0,0.1,0.2].forEach(v=>{g+=T(54,Y(v)+4,pc(v),{a:'end',fs:12.5,c:G3})});
-  g+=T(240,284,'thị phần tương đối → (mạnh ở bên phải)',{fs:12.5,c:G3});
-  g+=T(440,90,q[0],{a:'start',fw:700,fs:22,c:DAM})+T(440,116,q[1],{a:'start',fs:13.5})+T(440,150,'thị phần '+f1(S.ts)+'x đối thủ lớn nhất',{a:'start',fs:12.5,c:G3})+T(440,168,'thị trường tăng '+pc(S.tt)+' / năm',{a:'start',fs:12.5,c:G3});
-  g+=T(440,214,'bản gốc BCG đặt thị phần cao',{a:'start',fs:12.5,c:G3})+T(440,232,'bên trái; ở đây đảo cho dễ đọc',{a:'start',fs:12.5,c:G3});return g}});
+  [0.2,0.5,1,2,3].forEach(v=>{g+=T(X(v),266,f1(v)+'x',{fs:13.5,c:G3})});[0,0.1,0.2].forEach(v=>{g+=T(54,Y(v)+4,pc(v),{a:'end',fs:13.5,c:G3})});
+  g+=T(240,284,'thị phần tương đối → (mạnh ở bên phải)',{fs:13.5,c:G3});
+  g+=T(440,90,q[0],{a:'start',fw:700,fs:22,c:DAM})+T(440,116,q[1],{a:'start',fs:13.5})+T(440,150,'thị phần '+f1(S.ts)+'x đối thủ lớn nhất',{a:'start',fs:13.5,c:G3})+T(440,168,'thị trường tăng '+pc(S.tt)+' / năm',{a:'start',fs:13.5,c:G3});
+  g+=T(440,214,'bản gốc BCG đặt thị phần cao',{a:'start',fs:13.5,c:G3})+T(440,232,'bên trái; ở đây đảo cho dễ đọc',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'quymo',nhom:'nganh',ten:'Chia bánh chi phí cố định: lợi thế quy mô',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> chi phí cố định chia cho càng nhiều sản phẩm thì mỗi sản phẩm gánh càng ít — giá thành giảm nhanh lúc đầu rồi chậm dần, không xuống dưới chi phí biến đổi.',
@@ -833,12 +862,12 @@ mau({id:'quymo',nhom:'nganh',ten:'Chia bánh chi phí cố định: lợi thế 
  D:{q:200},keo:[['q','Sản lượng',50,1000,50]],
  ve(S){const F=1000,v=5,gt=F/S.q+v,X=q=>60+(q-50)*0.358,Y=c=>250-c*8;let g='',d='';
   for(let q=50;q<=1000;q+=10)d+=(q>50?'L':'M')+X(q)+' '+Y(F/q+v)+' ';
-  g+=P('M60 250 H404 M60 250 V44',{sw:1.5})+P(`M60 ${Y(v)} H404`,{s:G3,da:'6 4',sw:1.5})+T(404,Y(v)+18,'sàn: chi phí biến đổi 5',{a:'end',fs:12.5,c:G3,halo:1});
+  g+=P('M60 250 H404 M60 250 V44',{sw:1.5})+P(`M60 ${Y(v)} H404`,{s:G3,da:'6 4',sw:1.5})+T(404,Y(v)+18,'sàn: chi phí biến đổi 5',{a:'end',fs:13.5,c:G3,halo:1});
   g+=P(d,{s:DAM,sw:3})+P(`M${X(S.q)} 250 V${Y(gt)}`,{s:G3,da:'4 4',sw:1.2})+Cc(X(S.q),Y(gt),7,{f:BL});
-  [50,250,500,750,1000].forEach(q=>{g+=T(X(q),268,f0(q),{fs:12.5,c:G3})});g+=T(404,286,'sản lượng',{a:'end',fs:12.5,c:G3})+T(66,40,'giá thành / sản phẩm',{a:'start',fs:12.5,c:G3});
+  [50,250,500,750,1000].forEach(q=>{g+=T(X(q),268,f0(q),{fs:13.5,c:G3})});g+=T(404,286,'sản lượng',{a:'end',fs:13.5,c:G3})+T(66,40,'giá thành / sản phẩm',{a:'start',fs:13.5,c:G3});
   g+=R(470,Y(v),80,v*8,{f:G2,rx:2,sw:1.5})+R(470,Y(gt),80,(F/S.q)*8,{f:BL2,rx:2,sw:1.5});
-  g+=T(556,Y(v/2)+5,'biến đổi 5',{a:'start',fs:12.5})+T(556,Y(v+F/S.q/2)+5,'cố định '+f1(F/S.q),{a:'start',fs:12.5,fw:700});
-  g+=T(510,28,'giá thành '+f1(gt),{fw:700,fs:16,c:DAM})+T(510,286,'chi phí cố định 1.000',{fs:12.5,c:G3});return g}});
+  g+=T(556,Y(v/2)+5,'biến đổi 5',{a:'start',fs:13.5})+T(556,Y(v+F/S.q/2)+5,'cố định '+f1(F/S.q),{a:'start',fs:13.5,fw:700});
+  g+=T(510,28,'giá thành '+f1(gt),{fw:700,fs:16,c:DAM})+T(510,286,'chi phí cố định 1.000',{fs:13.5,c:G3});return g}});
 
 mau({id:'cobweb',nhom:'nganh',ten:'Mạng nhện giá: chu kỳ ngành hàng hoá',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> người sản xuất quyết sản lượng theo giá năm trước — giá cao thì năm sau trồng / xây nhiều, thừa cung, giá rớt, rồi lại thiếu cung. Cung càng nhạy, chu kỳ càng dữ.',
@@ -848,15 +877,15 @@ mau({id:'cobweb',nhom:'nganh',ten:'Mạng nhện giá: chu kỳ ngành hàng ho�
  ve(S){const b=S.b,X=q=>60+q*2.3,Y=p=>250-p*2.1,cb=100/(1+b);let g='',pa=Math.min(95,98/b),d='',ds=[pa];
   g+=P('M60 250 H290 M60 250 V40',{sw:1.5})+P(`M${X(0)} ${Y(100)} L${X(100)} ${Y(0)}`,{s:G3,sw:2.5});
   const sx=b<1?100*b:100,sy=b<1?100:100/b;g+=P(`M${X(0)} ${Y(0)} L${X(sx)} ${Y(sy)}`,{s:INK,sw:2.5});
-  g+=T(X(100)-2,Y(0)-8,'cầu',{a:'end',fs:13,fw:700,halo:1})+T(X(sx)+(b<1?6:-6),Y(sy)+(b<1?16:-6),'cung',{a:b<1?'start':'end',fs:13,fw:700,halo:1});
+  g+=T(X(100)-2,Y(0)-8,'cầu',{a:'end',fs:13.5,fw:700,halo:1})+T(X(sx)+(b<1?6:-6),Y(sy)+(b<1?16:-6),'cung',{a:b<1?'start':'end',fs:13.5,fw:700,halo:1});
   let q=b*pa;d=`M${X(q)} ${Y(pa)} `;for(let i=0;i<9;i++){let p=100-q;if(p<0||p>100)break;d+=`L${X(q)} ${Y(p)} `;q=b*p;if(q>100)break;d+=`L${X(q)} ${Y(p)} `;ds.push(p)}
   g+=P(d,{s:BL,sw:2.2})+Cc(X(100-cb),Y(cb),5,{f:INK,sw:0});
-  g+=T(66,34,'giá',{a:'start',fs:12.5,c:G3})+T(290,268,'sản lượng',{a:'end',fs:12.5,c:G3});
+  g+=T(66,34,'giá',{a:'start',fs:13.5,c:G3})+T(290,268,'sản lượng',{a:'end',fs:13.5,c:G3});
   const kq=Math.abs(b-1)<0.05?'b = 1: dao động mãi không tắt':b<1?'b < 1: giá hội tụ về cân bằng':'b > 1: giá dao động lớn dần';
-  g+=T(330,46,kq,{a:'start',fw:700,fs:15,c:b<1?DAM:INK})+T(330,70,'giá cân bằng = 100 ÷ (1 + b) = '+f1(cb),{a:'start',fs:13});
+  g+=T(330,46,kq,{a:'start',fw:700,fs:15,c:b<1?DAM:INK})+T(330,70,'giá cân bằng = 100 ÷ (1 + b) = '+f1(cb),{a:'start',fs:13.5});
   const XT=t=>340+t*30,YT=p=>250-p*0.9;g+=P('M340 250 H620 M340 250 V150',{sw:1.2})+P(`M340 ${YT(cb)} H620`,{s:G3,da:'4 4',sw:1});let e='';ds.forEach((p,i)=>{e+=(i?'L':'M')+XT(i)+' '+YT(p)+' '});
-  g+=P(e,{s:BL,sw:2})+ds.map((p,i)=>Cc(XT(i),YT(p),3,{f:BL,sw:0})).join('')+T(340,140,'giá qua từng năm',{a:'start',fs:12.5,c:G3})+T(620,268,'năm',{a:'end',fs:12.5,c:G3});
-  g+=T(330,96,'giá cao → năm sau làm nhiều → thừa → giá rớt',{a:'start',fs:12.5,c:G3});return g}});
+  g+=P(e,{s:BL,sw:2})+ds.map((p,i)=>Cc(XT(i),YT(p),3,{f:BL,sw:0})).join('')+T(340,140,'giá qua từng năm',{a:'start',fs:13.5,c:G3})+T(620,268,'năm',{a:'end',fs:13.5,c:G3});
+  g+=T(330,96,'giá cao → năm sau làm nhiều → thừa → giá rớt',{a:'start',fs:13.5,c:G3});return g}});
 
 /* =================== MÔ HÌNH KINH DOANH =================== */
 mau({id:'xothung',nhom:'mh',ten:'Xô thủng: khách vào, khách rời',co:false,vb:'0 0 640 290',
@@ -868,11 +897,11 @@ mau({id:'xothung',nhom:'mh',ten:'Xô thủng: khách vào, khách rời',co:fals
  ve(S){const N=this.N===null?S.moi/S.roi:this.N,on=S.moi/S.roi,k=0.02,y0=250,Y=v=>y0-Math.min(v,10000)*k;let g='';
   g+=R(282,6,30,12,{f:G2,rx:3})+P(`M297 18 V${Y(N)}`,{s:BL2,sw:3+S.moi/30});
   g+=R(200,50,180,200,{f:W})+E('rect',{x:202,y:Y(N),width:176,height:Math.max(0,N*k-1),fill:BL2});
-  g+=P(`M200 ${Y(on)} H380`,{s:DAM,sw:2,da:'6 4'})+T(390,Y(on)+5,'mức ổn định '+f0(on)+' = '+f0(S.moi)+' ÷ '+pc(S.roi),{a:'start',fs:13,fw:700,c:DAM,halo:1});
-  g+=P(`M380 240 Q410 240 414 276`,{s:BL2,sw:2+S.roi*N/25});g+=T(424,276,'rời đi ~'+f0(S.roi*N)+' khách / tháng',{a:'start',fs:13,c:G3});
-  g+=T(322,22,'+'+f0(S.moi)+' khách mới / tháng',{a:'start',fs:13,fw:700});
-  g+=T(100,130,f0(N),{fw:700,fs:24})+T(100,152,'khách hiện có',{fs:12.5,c:G3});
-  g+=T(20,282,'rời bỏ giảm một nửa → mức ổn định gấp đôi',{a:'start',fs:12.5,c:G3});return g}});
+  g+=P(`M200 ${Y(on)} H380`,{s:DAM,sw:2,da:'6 4'})+T(390,Y(on)+5,'mức ổn định '+f0(on)+' = '+f0(S.moi)+' ÷ '+pc(S.roi),{a:'start',fs:13.5,fw:700,c:DAM,halo:1});
+  g+=P(`M380 240 Q410 240 414 276`,{s:BL2,sw:2+S.roi*N/25});g+=T(424,276,'rời đi ~'+f0(S.roi*N)+' khách / tháng',{a:'start',fs:13.5,c:G3});
+  g+=T(322,22,'+'+f0(S.moi)+' khách mới / tháng',{a:'start',fs:13.5,fw:700});
+  g+=T(100,130,f0(N),{fw:700,fs:24})+T(100,152,'khách hiện có',{fs:13.5,c:G3});
+  g+=T(20,282,'rời bỏ giảm một nửa → mức ổn định gấp đôi',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'jcurve',nhom:'mh',ten:'Đường chữ J: bao lâu một khách hoàn vốn',co:false,vb:'0 0 640 290',
  hop:'<b>Ý cần giảng:</b> có một khách tốn tiền ngay (CAC), lãi về từng tháng; đường tiền cộng dồn chìm xuống rồi mới lên — điểm cắt 0 là tháng hoàn vốn.',
@@ -881,14 +910,14 @@ mau({id:'jcurve',nhom:'mh',ten:'Đường chữ J: bao lâu một khách hoàn v
  D:{cac:300,roi:0.05},keo:[['cac','Chi phí có một khách (CAC)',100,600,25],['roi','Tỷ lệ rời bỏ mỗi tháng',0.02,0.1,0.01,'%']],
  ve(S){const m=30,C=t=>-S.cac+m*(1-Math.pow(1-S.roi,t))/S.roi,ltv=m/S.roi,X=t=>60+t*15,k=0.143,y0=50+800*k,Y=v=>y0-v*k;let g='',d='',hv=null;
   for(let t=0;t<=36;t+=0.5){d+=(t?'L':'M')+X(t)+' '+Y(C(t))+' ';if(hv===null&&C(t)>=0)hv=t}
-  g+=P(`M60 ${y0} H${X(36)}`,{s:INK,sw:1.5})+P('M60 50 V250',{s:INK,sw:1.5})+T(54,y0+4,'0',{a:'end',fs:12.5,c:G3});
-  const lim=ltv-S.cac;g+=lim<=800?P(`M60 ${Y(lim)} H${X(36)}`,{s:G3,da:'6 5',sw:1.5})+T(X(36),Y(lim)-6,'giới hạn = LTV − CAC = '+f0(lim),{a:'end',fs:12.5,c:G3,halo:1}):T(X(36),62,'giới hạn = LTV − CAC = '+f0(lim)+' (cao hơn khung)',{a:'end',fs:12.5,c:G3,halo:1});
+  g+=P(`M60 ${y0} H${X(36)}`,{s:INK,sw:1.5})+P('M60 50 V250',{s:INK,sw:1.5})+T(54,y0+4,'0',{a:'end',fs:13.5,c:G3});
+  const lim=ltv-S.cac;g+=lim<=800?P(`M60 ${Y(lim)} H${X(36)}`,{s:G3,da:'6 5',sw:1.5})+T(X(36),Y(lim)-6,'giới hạn = LTV − CAC = '+f0(lim),{a:'end',fs:13.5,c:G3,halo:1}):T(X(36),62,'giới hạn = LTV − CAC = '+f0(lim)+' (cao hơn khung)',{a:'end',fs:13.5,c:G3,halo:1});
   g+=P(d,{s:DAM,sw:3});
   if(hv!==null)g+=P(`M${X(hv)} ${y0-40} V${y0+40}`,{s:INK,da:'4 4',sw:1.5})+Cc(X(hv),y0,6,{f:BL})+T(X(hv)+8,y0+30,'hoàn vốn: tháng '+f0(hv),{a:'start',fs:13.5,fw:700,halo:1});
-  else g+=T(X(18),y0-14,'không hoàn vốn: khách rời trước khi trả đủ CAC',{fs:13.5,fw:700,halo:1});
-  for(let t=0;t<=36;t+=12)g+=T(X(t),268,'tháng '+t,{fs:12.5,c:G3});
+  else g+=T(64,54,'không hoàn vốn: khách rời trước khi trả đủ CAC',{a:'start',fs:13.5,fw:700,halo:1});
+  for(let t=0;t<=36;t+=12)g+=T(X(t),268,'tháng '+t,{fs:13.5,c:G3});
   g+=T(60,30,'LTV = 30 / tháng ÷ '+pc(S.roi)+' = '+f0(ltv)+' · LTV / CAC = '+fd(ltv/S.cac,1),{a:'start',fw:700,fs:14,c:ltv>S.cac?DAM:INK});
-  g+=(S.cac>=175?T(54,Y(-S.cac)+4,'−'+f0(S.cac),{a:'end',fs:12.5,c:G3}):'')+T(60,286,'giả định: tháng 0 bỏ ra CAC; mỗi khách lãi góp 30 / tháng',{a:'start',fs:12.5,c:G3});return g}});
+  g+=(S.cac>=175?T(54,Y(-S.cac)+4,'−'+f0(S.cac),{a:'end',fs:13.5,c:G3}):'')+T(60,286,'giả định: tháng 0 bỏ ra CAC; mỗi khách lãi góp 30 / tháng',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'hoavon',nhom:'mh',ten:'Hai đường cắt nhau: điểm hoà vốn',co:false,vb:'0 0 640 295',
  hop:'<b>Ý cần giảng:</b> mỗi sản phẩm bán ra góp (giá − chi phí biến đổi) để trả chi phí cố định; đủ số sản phẩm để trả hết là điểm hoà vốn.',
@@ -896,10 +925,10 @@ mau({id:'hoavon',nhom:'mh',ten:'Hai đường cắt nhau: điểm hoà vốn',co
  vd:'<b>Dùng cho:</b> mô hình chi phí cố định cao (nhà máy, hàng không, phần mềm) · độ an toàn khi sản lượng giảm · định giá bán tối thiểu.',
  D:{F:200,v:6,q:80},keo:[['F','Chi phí cố định',100,300,10],['v','Chi phí biến đổi / sản phẩm',2,8,0.5],['q','Sản lượng bán',0,200,5]],
  ve(S){const p=10,X=q=>60+q*2.6,Y=v=>250-v*0.1,qb=S.F/(p-S.v);let g='';
-  g+=P(`M60 250 H${X(200)}`)+P('M60 250 V40');for(let q=0;q<=200;q+=50)g+=P(`M${X(q)} 250 V256`)+T(X(q),270,q,{fs:12.5,c:G3});g+=T(X(200),288,'sản lượng',{a:'end',fs:12.5,c:G3});
-  g+=P(`M60 ${Y(S.F)} H${X(200)}`,{s:G3,da:'6 5',sw:1.5})+T(X(200)-4,Y(S.F)-7,'chi phí cố định '+f0(S.F),{a:'end',fs:12.5,c:G3,halo:1});
-  g+=P(`M60 ${Y(0)} L${X(200)} ${Y(2000)}`,{s:BL,sw:3})+T(X(200)-4,Y(2000)-8,'doanh thu (giá 10)',{a:'end',fs:13,fw:700,c:DAM,halo:1});
-  g+=P(`M60 ${Y(S.F)} L${X(200)} ${Y(S.F+S.v*200)}`,{sw:3})+T(X(200)-4,Y(S.F+S.v*200)+20,'tổng chi phí',{a:'end',fs:13,fw:700,halo:1});
+  g+=P(`M60 250 H${X(200)}`)+P('M60 250 V40');for(let q=0;q<=200;q+=50)g+=P(`M${X(q)} 250 V256`)+T(X(q),270,q,{fs:13.5,c:G3});g+=T(X(200),288,'sản lượng',{a:'end',fs:13.5,c:G3});
+  g+=P(`M60 ${Y(S.F)} H${X(200)}`,{s:G3,da:'6 5',sw:1.5})+T(X(200)-4,Y(S.F)-7,'chi phí cố định '+f0(S.F),{a:'end',fs:13.5,c:G3,halo:1});
+  g+=P(`M60 ${Y(0)} L${X(200)} ${Y(2000)}`,{s:BL,sw:3})+T(X(200)-4,Y(2000)-8,'doanh thu (giá 10)',{a:'end',fs:13.5,fw:700,c:DAM,halo:1});
+  g+=P(`M60 ${Y(S.F)} L${X(200)} ${Y(S.F+S.v*200)}`,{sw:3})+T(X(200)-4,S.v<2.25?Y(S.F+S.v*200)-8:Y(S.F+S.v*200)+20,'tổng chi phí',{a:'end',fs:13.5,fw:700,halo:1});
   const dt=p*S.q,cp=S.F+S.v*S.q,lai=dt-cp;g+=R(X(S.q)-5,Y(Math.max(dt,cp)),10,Math.abs(lai)*0.1,{f:lai>=0?BL:SOC,rx:2,sw:1.5});
   g+=T(S.q>160?X(S.q)-12:X(S.q)+12,Y((dt+cp)/2)+5,(lai>=0?'lãi ':'lỗ ')+f0(Math.abs(lai)),{a:S.q>160?'end':'start',fs:13.5,fw:700,halo:1});
   g+=Cc(X(qb),Y(p*qb),6,{f:W})+T(X(qb),Y(p*qb)-14,'hoà vốn: '+f0(qb),{fs:13.5,fw:700,halo:1,c:DAM});
@@ -913,9 +942,9 @@ mau({id:'mang',nhom:'mh',ten:'Lưới kết nối: hiệu ứng mạng',co:false
  ve(S){const n=Math.round(S.n),cx=180,cy=145,r=110,c=n*(n-1)/2;let g='';const pt=i=>[cx+r*Math.cos(2*Math.PI*i/n-Math.PI/2),cy+r*Math.sin(2*Math.PI*i/n-Math.PI/2)];
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const [a,b]=pt(i),[e,f]=pt(j);g+=P(`M${a} ${b} L${e} ${f}`,{s:BL2,sw:1.5})}
   for(let i=0;i<n;i++){const [a,b]=pt(i);g+=Cc(a,b,9,{f:BL,sw:1.5})}
-  const k=240/91;g+=T(360,92,'kinh doanh thường: giá trị theo số người',{a:'start',fs:13,fw:700})+R(360,102,n*k,22,{f:G2,rx:3})+T(366+n*k,119,f0(n),{a:'start',fs:13,fw:700});
-  g+=T(360,162,'mạng: giá trị theo số kết nối',{a:'start',fs:13,fw:700})+R(360,172,c*k,22,{f:BL,rx:3})+T(366+c*k,189,f0(c),{a:'start',fs:13,fw:700,c:DAM});
-  g+=T(360,226,'số kết nối = n × (n − 1) ÷ 2',{a:'start',fs:12.5,c:G3})+T(360,244,'minh hoạ quy luật Metcalfe;',{a:'start',fs:12.5,c:G3})+T(360,262,'thực tế giá trị tăng chậm hơn',{a:'start',fs:12.5,c:G3});
+  const k=240/91;g+=T(360,92,'kinh doanh thường: giá trị theo số người',{a:'start',fs:13.5,fw:700})+R(360,102,n*k,22,{f:G2,rx:3})+T(366+n*k,119,f0(n),{a:'start',fs:13.5,fw:700});
+  g+=T(360,162,'mạng: giá trị theo số kết nối',{a:'start',fs:13.5,fw:700})+R(360,172,c*k,22,{f:BL,rx:3})+T(366+c*k,189,f0(c),{a:'start',fs:13.5,fw:700,c:DAM});
+  g+=T(360,226,'số kết nối = n × (n − 1) ÷ 2',{a:'start',fs:13.5,c:G3})+T(360,244,'minh hoạ quy luật Metcalfe;',{a:'start',fs:13.5,c:G3})+T(360,262,'thực tế giá trị tăng chậm hơn',{a:'start',fs:13.5,c:G3});
   g+=T(180,284,n+' người · '+f0(c)+' kết nối',{fw:700,fs:14});return g}});
 
 mau({id:'banhda',nhom:'mh',ten:'Bánh đà: vòng tự củng cố',co:false,vb:'0 0 640 300',
@@ -928,7 +957,7 @@ mau({id:'banhda',nhom:'mh',ten:'Bánh đà: vòng tự củng cố',co:false,vb:
   nut.forEach(([,d],i)=>{const d2=nut[(i+1)%5][1]+(i===4?360:0),m1=d+16,m2=d2-16;let s='';for(let t=m1;t<=m2;t+=4){const [x,y]=P2(t);s+=(t===m1?'M':'L')+x+' '+y+' '}
    const [xa,ya]=P2(m2-4),[xb,yb]=P2(m2);g+=P(s,{s:dam>0.3?BL:G3,sw:2+dam*3})+MUI(xa,ya,xb,yb,{s:dam>0.3?BL:G3,sw:2+dam*3,h:9})});
   g+=Cc(cx,cy,62,{f:G1,sw:3});for(let i=0;i<6;i++){const t=a+i*Math.PI/3;g+=P(`M${cx} ${cy} L${cx+58*Math.cos(t)} ${cy+58*Math.sin(t)}`,{sw:3})}g+=Cc(cx,cy,10,{f:INK});
-  nut.forEach(([ten,d])=>{const [x,y]=P2(d),w2=ten.length*7+18;g+=R(x-w2/2,y-15,w2,30,{f:W,rx:15,sw:1.5})+T(x,y+5,ten,{fs:13,fw:700})});
+  nut.forEach(([ten,d])=>{const [x,y]=P2(d),w2=ten.length*7+18;g+=R(x-w2/2,y-15,w2,30,{f:W,rx:15,sw:1.5})+T(x,y+5,ten,{fs:13.5,fw:700})});
   g+=T(cx,292,w<0.05?'đứng yên — bấm "Đẩy một vòng"':'tốc độ '+f1(w*60/(2*Math.PI))+' vòng / phút',{fw:700,fs:14,c:w>0.05?DAM:G3});return g}});
 
 mau({id:'pheu',nhom:'mh',ten:'Phễu chuyển đổi: từ lượt xem đến doanh thu',co:false,vb:'0 0 640 295',
@@ -940,7 +969,7 @@ mau({id:'pheu',nhom:'mh',ten:'Phễu chuyển đổi: từ lượt xem đến do
   const tang=[[v0,40,'Lượt xem '+f0(v0),''],[v1,122,'Đăng ký '+f0(v1),'= '+pc(S.dk)+' lượt xem'],[v2,204,'Trả phí '+f0(v2),'= '+pc(S.tp)+' người đăng ký']];
   tang.forEach(([v,y,ten,phu],i)=>{const w=wd(v);g+=R(cx-w/2,y,w,46,{f:i===2?BL:i===1?BL2:G2,rx:4});
    if(i<2){const w2=wd(tang[i+1][0]);g+=E('path',{d:`M${cx-w/2} ${y+46} L${cx-w2/2} ${y+82} H${cx+w2/2} L${cx+w/2} ${y+46} Z`,fill:G1,stroke:G2,'stroke-width':1})}
-   g+=T(440,y+22,ten,{a:'start',fs:14.5,fw:700})+T(440,y+40,phu,{a:'start',fs:12.5,c:G3})});
+   g+=T(440,y+22,ten,{a:'start',fs:14.5,fw:700})+T(440,y+40,phu,{a:'start',fs:13.5,c:G3})});
   g+=T(20,286,'Doanh thu = '+f0(v2)+' người × 200 nghìn = '+f1(v2*0.2)+' triệu đồng / tháng',{a:'start',fw:700,fs:14.5,c:DAM});return g}});
 
 mau({id:'cohort',nhom:'mh',ten:'Lớp bánh khách theo đợt: doanh thu định kỳ',co:false,vb:'0 0 640 290',
@@ -950,10 +979,10 @@ mau({id:'cohort',nhom:'mh',ten:'Lớp bánh khách theo đợt: doanh thu địn
  D:{r:1},keo:[['r','Doanh thu giữ lại mỗi quý (đợt cũ)',0.8,1.1,0.05,'%']],
  ve(S){const k=0.17,yb=250,mau=[BL2,G2,W];let g='',tong8=0;
   for(let q=0;q<8;q++){let y=yb,tong=0;const x=50+q*66;for(let c=0;c<=q;c++){const v=100*Math.pow(S.r,q-c);tong+=v;g+=R(x,y-v*k,46,v*k,{f:c===q?BL:mau[c%3],rx:1,sw:1});y-=v*k}
-   g+=T(x+23,y-7,f0(tong),{fs:12.5,fw:700})+T(x+23,yb+18,'Q'+(q+1),{fs:12.5,c:G3});tong8=tong}
+   g+=T(x+23,y-7,f0(tong),{fs:13.5,fw:700})+T(x+23,yb+18,'Q'+(q+1),{fs:13.5,c:G3});tong8=tong}
   g+=P(`M40 ${yb} H586`);
   g+=T(40,30,'Quý 8: '+f0(tong8)+' — đợt khách đầu tiên còn '+f0(100*Math.pow(S.r,7)),{a:'start',fw:700,fs:14,c:DAM});
-  g+=R(450,18,12,12,{f:BL,rx:2,sw:1})+T(466,29,'đợt mới mỗi quý = 100',{a:'start',fs:12.5})+T(40,284,'lớp màu = các đợt khách cũ',{a:'start',fs:12.5,c:G3});return g}});
+  g+=R(450,18,12,12,{f:BL,rx:2,sw:1})+T(466,29,'đợt mới mỗi quý = 100',{a:'start',fs:13.5})+T(40,284,'lớp màu = các đợt khách cũ',{a:'start',fs:13.5,c:G3});return g}});
 
 mau({id:'gio',nhom:'mh',ten:'Giỏ hàng một đơn: mỗi đơn lãi hay lỗ',co:false,vb:'0 0 640 245',
  hop:'<b>Ý cần giảng:</b> mỗi đơn hàng phải gánh tiền hàng, giao hàng, thanh toán, quảng cáo; hai khoản giao hàng và quảng cáo cố định theo đơn — đơn nhỏ thì lỗ, đơn to mới lãi.',
@@ -964,10 +993,10 @@ mau({id:'gio',nhom:'mh',ten:'Giỏ hàng một đơn: mỗi đơn lãi hay lỗ'
   ct.forEach(([ten,v,f])=>{g+=R(X(x),86,v*k,46,{f,rx:1,sw:1.5});x+=v});
   if(con>0)g+=R(X(x),86,con*k,46,{f:BL,rx:1,sw:1.5});else g+=R(X(a),136,-con*k,10,{f:SOC,rx:1,sw:1});
   g+=P(`M${X(a)} 70 V154`,{sw:3})+T(X(a),62,'khách trả '+f0(a),{fw:700,fs:13.5,halo:1});
-  let lx=40;[...ct,['phần còn lại',0,BL]].forEach(([ten,v,f])=>{const w=ten.length*7.2+26;g+=R(lx,170,14,14,{f,rx:3,sw:1.5})+T(lx+20,182,ten,{a:'start',fs:12.5});lx+=w});
+  let lx=40;[...ct,['phần còn lại',0,BL]].forEach(([ten,v,f])=>{const w=ten.length*7.2+26;g+=R(lx,170,14,14,{f,rx:3,sw:1.5})+T(lx+20,182,ten,{a:'start',fs:13.5});lx+=w});
   g+=T(40,30,'Mỗi đơn '+(con>=0?'lãi ':'lỗ ')+f0(Math.abs(con))+' nghìn',{a:'start',fw:700,fs:16,c:con>=0?DAM:INK});
-  g+=T(40,214,'phần còn lại = 38% × giá trị đơn − 70 · hoà vốn khi đơn từ '+f0(70/0.38)+' nghìn',{a:'start',fs:13});
-  g+=T(40,236,'tỷ lệ chi phí minh hoạ',{a:'start',fs:12.5,c:G3});return g}});
+  g+=T(40,214,'phần còn lại = 38% × giá trị đơn − 70 · hoà vốn khi đơn từ '+f0(70/0.38)+' nghìn',{a:'start',fs:13.5});
+  g+=T(40,236,'tỷ lệ chi phí minh hoạ',{a:'start',fs:13.5,c:G3});return g}});
 
 const PHONG=Array.from({length:60},(_,i)=>(i*37+11)%60);
 mau({id:'khachsan',nhom:'mh',ten:'Toà nhà sáng đèn: giá phòng và công suất',co:false,vb:'0 0 640 296',
@@ -980,11 +1009,11 @@ mau({id:'khachsan',nhom:'mh',ten:'Toà nhà sáng đèn: giá phòng và công s
   for(let i=0;i<60;i++){const f=Math.floor(i/10),c=i%10,on=PHONG.indexOf(i)<sang;g+=R(52+c*27.5,52+f*33,20,22,{f:on?BL2:G2,rx:2,sw:1.2})}
   g+=T(185,272,f0(sang)+' / 60 phòng có khách',{fw:700,fs:13.5});
   g+=T(360,44,'Giá '+fd(S.gia,1)+' triệu · lấp đầy '+f0(ld*100)+'%',{a:'start',fw:700,fs:14});
-  g+=T(360,72,'RevPAR '+fd(rv,2)+' triệu',{a:'start',fw:700,fs:19,c:DAM})+T(360,92,'= giá × tỷ lệ lấp đầy',{a:'start',fs:12.5,c:G3});
+  g+=T(360,72,'RevPAR '+fd(rv,2)+' triệu',{a:'start',fw:700,fs:19,c:DAM})+T(360,92,'= giá × tỷ lệ lấp đầy',{a:'start',fs:13.5,c:G3});
   const XG=p=>370+(p-0.6)*240,YR=v=>250-v*160;let d='';for(let p=0.6;p<=1.601;p+=0.05)d+=(p>0.6?'L':'M')+XG(p)+' '+YR(p*kep(1.3-0.5*p,0,1))+' ';
   g+=P('M370 250 H612 M370 250 V118',{sw:1.2})+P(d,{s:DAM,sw:2.5})+Cc(XG(S.gia),YR(rv),6,{f:BL});
-  [0.6,1.1,1.6].forEach(p=>{g+=T(XG(p),266,fd(p,1),{fs:12.5,c:G3})});g+=T(612,284,'giá phòng',{a:'end',fs:12.5,c:G3})+T(376,128,'RevPAR',{a:'start',fs:12.5,c:G3});
-  g+=T(40,288,'giả định: khách giảm đều khi giá tăng (minh hoạ)',{a:'start',fs:12.5,c:G3});return g}});
+  [0.6,1.1,1.6].forEach(p=>{g+=T(XG(p),266,fd(p,1),{fs:13.5,c:G3})});g+=T(612,284,'giá phòng',{a:'end',fs:13.5,c:G3})+T(376,128,'RevPAR',{a:'start',fs:13.5,c:G3});
+  g+=T(40,288,'giả định: khách giảm đều khi giá tăng (minh hoạ)',{a:'start',fs:13.5,c:G3});return g}});
 
 
 /* =================== KỸ NĂNG =================== */
@@ -1099,7 +1128,7 @@ function can(e){var ox=n(e.x||0),oy=n(e.y||0),tr=n(e.trai),ph=n(e.phai),mx=n(e.m
  g+='<line x1="'+lx+'" y1="'+ly+'" x2="'+rx+'" y2="'+ry+'" style="stroke:var(--ink)" stroke-width="7" stroke-linecap="round"/><circle cx="'+cx+'" cy="'+cy+'" r="9" style="fill:var(--ink)"/>';
  function dia(x,y,lbl,val,m,sub){return '<line x1="'+x+'" y1="'+y+'" x2="'+(x-46)+'" y2="'+(y+64)+'" style="stroke:var(--muted)" stroke-width="2"/><line x1="'+x+'" y1="'+y+'" x2="'+(x+46)+'" y2="'+(y+64)+'" style="stroke:var(--muted)" stroke-width="2"/>'+
   '<path d="M'+(x-70)+' '+(y+64)+' Q '+x+' '+(y+100)+' '+(x+70)+' '+(y+64)+' Z" style="fill:var(--muted)"/><g data-k="khung"><rect x="'+(x-50)+'" y="'+(y+24)+'" width="100" height="40" rx="7" style="fill:'+vm(m,'dac')+'"/>'+
-  txt(x,y+52,fmt(val)+(e.don_vi?tx(e.don_vi):''),{fs:22,fw:700,fill:'var(--tren-dac)'})+'</g>'+txt(x,y+120,lbl,{fs:16,fw:700})+(sub?txt(x,y+140,sub,{fs:13.5,fill:'var(--muted)'}):'')}
+  txt(x,y+52,fmt(val)+(e.don_vi?tx(e.don_vi):''),{fs:22,fw:700,fill:'var(--tren-dac)'})+'</g>'+txt(x,y+120,lbl,{fs:16,fw:700})+(sub?txt(x,y+140,sub,{fs:14.5,fill:'var(--muted)'}):'')}
  g+=dia(lx,ly,tx(e.nhan_trai),tr,mauTok(e.mau_trai,'navy'),e.phu_trai?tx(e.phu_trai):'')+dia(rx,ry,tx(e.nhan_phai),ph,mauTok(e.mau_phai,'xam'),e.phu_phai?tx(e.phu_phai):'');
  /* v1.7.4: khong khai chu_tren thi khong ve dai chu (truoc in chu 'undefined') */
  if(e.chu_tren!==undefined){var mt=mauTok(e.mau_tren,'navy');g+='<g data-k="khung"><rect x="'+(cx-140)+'" y="'+(oy+8)+'" width="280" height="38" rx="19" style="fill:'+vm(mt,'dac')+'"/>'+txt(cx,oy+34,tx(e.chu_tren),{fs:19,fw:700,fill:'var(--tren-dac)'})+'</g>';}
@@ -1578,7 +1607,7 @@ function khoi(b,host){
   w.querySelector('.dan-toi').addEventListener('click',function(){if(o.i<o.d.length-1){o.i++;danVe(o,true)}});
   w.querySelector('.dan-ve-dau').addEventListener('click',function(){if(o.i>0){o.i=0;danVe(o,true)}});
   w.querySelector('.dan-ve-cuoi').addEventListener('click',function(){if(o.i<o.d.length-1){o.i=o.d.length-1;danVe(o,true)}});
-  DAN.push(o);danVe(o,false);return}
+  DAN.push(o);danLien(o);danVe(o,false);return}
  /* v1.3.11 doan giang tieng Viet loi thuong (Quang 19-11-2026: "mô tả nhiều hơn, chứ ko phải khô khan") */
  if(b.giang){var gd=document.createElement('div');gd.className='giang';b.giang.forEach(function(t){var p=document.createElement('p');p.textContent=t;gd.appendChild(p)});host.appendChild(gd);return}
  /* v1.3.10 lien ket ra ngoai (Quang 18-11-2026: "phải làm sao để tôi thấy, hoặc link gì chứ"): chi la nut BAM mo tab moi - trang khong tai gi tu mang; trang.py chi nhan https */
@@ -1603,6 +1632,54 @@ function khoi(b,host){
 var DAN=[];
 /* v1.3.13: bam phan Tu thu cua mot muc co dan dat thi khoi dan dat nhay toi buoc cuoi (hien du hinh) roi moi ap thao tac */
 function danCuoi(el){var s=el.closest&&el.closest('section');if(!s)return;DAN.forEach(function(o){if(o.w.closest('section')===s&&o.i<o.d.length-1){o.i=o.d.length-1;danVe(o,false)}})}
+/* ===== v1.8.0 hai kieu doc (mot nut cho ca trang, nguoi doc bam thi nho lai; chua bam thi theo 'kieu_doc' cua bai: 'lien' mac dinh | 'buoc') =====
+   ?kieu=lien|buoc: ep kieu cho mot lan mo (cua kiem dung), khong ghi nho */
+var LIEN=(function(){var m=/[?&]kieu=(lien|buoc)/.exec(location.search);if(m)return m[1]==='lien';try{var v=localStorage.getItem('kieu_doc');if(v)return v==='lien'}catch(e){}return D.kieu_doc!=='buoc'})();
+function danLien(o){var b=document.createElement('div');b.className='dl';o.dl=[];
+ o.d.forEach(function(st,j){var e=document.createElement('div');e.className='dl-b';e.tabIndex=0;var t=document.createElement('b');t.className='ten';t.textContent=(j+1)+' · '+(st.ten||'');e.appendChild(t);
+  /* kieu nay khong co nut Tiep: 'bam Tiep' trong loi buoc doc thanh 'sang buoc sau' */
+  (st.chu||[]).forEach(function(x){var p=document.createElement('p');chuJP(p,x.replace(/Bấm Tiếp/g,'Sang bước sau').replace(/bấm Tiếp/g,'sang bước sau'));e.appendChild(p)});
+  if(st.chon){st.chon.forEach(function(c,i){var p=document.createElement('p');p.className='lc';chuJP(p,'ABCD'[i]+'. '+c.nhan);e.appendChild(p)});
+   var d=document.createElement('details'),su=document.createElement('summary'),ul=document.createElement('ul');su.textContent='Đoán thử rồi mở đáp án';d.appendChild(su);
+   st.chon.forEach(function(c,i){var li=document.createElement('li'),g=document.createElement('b');g.textContent='ABCD'[i]+(c.dung?', đúng. ':', chưa đúng. ');li.appendChild(g);chuJP(li,String(c.vi_sao).replace(/^(Đúng|Chưa đúng)\.\s*/,''));ul.appendChild(li)});d.appendChild(ul);e.appendChild(d)}
+  function toi(){if(o.i!==j){var cu=hinhCu(o);o.i=j;danVe(o,true);hinhToi(o,cu)}}e.addEventListener('click',toi);e.addEventListener('focus',toi);b.appendChild(e);o.dl.push(e)});
+ o.w.appendChild(b);o.dlHop=b;if(LIEN&&o.key)b.appendChild(o.key)}
+/* chu nho nhat cua hinh (luc du hinh) -> be rong toi thieu de chu van >= 11 px */
+function hinhMin(x){if(!x.canW){var mn=99;x.svg.querySelectorAll('text').forEach(function(t){if(t.textContent.trim()){var f=parseFloat(t.getAttribute('font-size')),q=t.closest('svg');if(q!==x.svg)f*=q.width.baseVal.value/q.viewBox.baseVal.width;if(f&&f<mn)mn=f}});x.canW=mn<99?Math.min(x.h.rong,x.h.rong*11.1/mn):0}return x.canW}
+/* xep cho doc lien: du cho thi hinh trai (kem phan Tu thu), loi phai; hep thi hinh ghim tren, loi duoi; hinh qua cao thi khung hinh thap lai, tu dua toi cho dang noi */
+function lienXep(th){var W=$('trang').clientWidth,cs=getComputedStyle($('trang'));W-=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight);var con=window.innerHeight-th.tren-th.duoi;
+ DAN.forEach(function(o){if(!o.cum)return;var hs=HINH.filter(function(x){return o.cum.contains(x.svg)}),don=hs.length===1&&!o.cum.querySelector('.row2'),x=hs[0],can=don?hinhMin(x)+24:0,ngang=LIEN&&don&&W>=can+20+360;
+  if(ngang&&!o.trai){var t=document.createElement('div');t.className='dan-trai';var f=o.cum.firstElementChild;o.cum.insertBefore(t,f);t.appendChild(f);o.ctl=[].slice.call(o.w.closest('section').querySelectorAll('.ctl,.ui')).filter(function(c){return !c.closest('.dan')&&!c.closest('.fig')&&!c.parentNode.closest('.ctl,.ui')});
+   o.cho=o.ctl.map(function(c){var m=document.createComment('');c.parentNode.insertBefore(m,c);t.appendChild(c);return m});o.trai=t}
+  else if(!ngang&&o.trai){o.ctl.forEach(function(c,i){o.cho[i].parentNode.replaceChild(c,o.cho[i])});o.cum.insertBefore(o.trai.firstElementChild,o.trai);o.trai.remove();o.trai=null}
+  o.cum.classList.toggle('ngang',ngang);o.cum.style.gridTemplateColumns='';o.cum.classList.remove('ghim','thap');hs.forEach(function(x){x.svg.parentNode.style.maxHeight=''});if(!LIEN)return;o.w.querySelector('.dan-noi').style.minHeight='';
+  if(!don)return;var ti=x.h.cao/x.h.rong,san=hinhMin(x)*ti,cao;
+  if(ngang){var tr=Math.min(x.h.rong+22,Math.max(can,Math.min((W-20)*0.6,W-380)));o.cum.style.gridTemplateColumns=Math.round(tr)+'px minmax(0,1fr)';var ch=o.ctl.reduce(function(a,c){return a+c.offsetHeight+10},0);
+   x.svg.style.maxHeight=Math.max(san,con-ch-34)+'px';return}
+  if(window.innerWidth>600)x.svg.style.maxHeight=Math.max(san,con*0.5)+'px';
+  /* hinh cao qua: khung hinh thap lai con nua man, chu giu nguyen co, khung tu dua toi cho dang noi (hinhToi) */
+  o.cum.classList.add('ghim');if(x.svg.parentNode.offsetHeight>con*0.62){o.cum.classList.add('thap');x.svg.parentNode.style.maxHeight=Math.round(con*0.52)+'px';x.svg.parentNode.scrollTop=0}})}
+function hinhCu(o){var s=o.cum&&o.cum.classList.contains('ghim')&&o.cum.querySelector('.fig>svg');return s?[].map.call(s.children,function(c){return c.outerHTML}):null}
+/* dua khung hinh toi phan vua doi: chi dich vua du de thay; phan doi rong hon khung thi lay mep tren trai */
+function hinhToi(o,cu){if(!cu)return;var s=o.cum.querySelector('.fig>svg'),f=s.parentNode;if(f.scrollWidth<=f.clientWidth+1&&f.scrollHeight<=f.clientHeight+1)return;
+ var F=f.getBoundingClientRect(),h=null,to=null;[].forEach.call(s.children,function(c,i){if(c.outerHTML===cu[i])return;var b=c.getBoundingClientRect();if(b.width<2&&b.height<2)return;if(!to||b.width*b.height>to.width*to.height)to=b;h=h?[Math.min(h[0],b.left),Math.min(h[1],b.top),Math.max(h[2],b.right),Math.max(h[3],b.bottom)]:[b.left,b.top,b.right,b.bottom]});if(!h)return;
+ /* nhieu cho cung doi, xa nhau hon mot khung: toi cho doi lon nhat */if(h[2]-h[0]>f.clientWidth-24||h[3]-h[1]>f.clientHeight-46)h=[to.left,to.top,to.right,to.bottom];
+ function dich(a,b,cur,w){a=a+cur-12;b=b+cur+12;if(b-a>w||a<cur)return Math.max(0,a);return b>cur+w?b-w:cur}
+ var l=dich(h[0]-F.left,h[2]-F.left,f.scrollLeft,f.clientWidth),t=dich(h[1]-F.top,h[3]-F.top,f.scrollTop,f.clientHeight-22);try{f.scrollTo({left:l,top:t,behavior:TINH?'auto':'smooth'})}catch(e){f.scrollLeft=l;f.scrollTop=t}}
+/* hinh ghim tren: cuon toi buoc nao hinh ve buoc do */
+var lienCho=false;function lienCuon(){lienCho=false;if(!LIEN)return;DAN.forEach(function(o){if(!o.cum||!o.cum.classList.contains('ghim'))return;var r=o.cum.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
+  var vach=o.cum.firstElementChild.getBoundingClientRect().bottom+40,j=0;o.dl.forEach(function(e,i){if(e.getBoundingClientRect().top<=vach)j=i});if(o.i!==j){var cu=hinhCu(o);o.i=j;danVe(o,true);hinhToi(o,cu)}})}
+window.addEventListener('scroll',function(){if(!lienCho){lienCho=true;requestAnimationFrame(lienCuon)}},{passive:true});
+function kieuDat(l){LIEN=l;document.body.classList.toggle('lien',l);DAN.forEach(function(o){o.i=o.d.length-1;if(o.key)(l?o.dlHop:o.w.querySelector('.dan-noi')).appendChild(o.key);danVe(o,false)});
+ [].forEach.call(document.querySelectorAll('.kd button'),function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-kieu')==='lien')===l))});
+ /* cau huong dan 'bam Tiep' trong loi dan chi dung cho kieu bam tung buoc */
+ var le=document.querySelector('.part>.lead');if(le)le.textContent=l?String(D.dan||'').split(/(?<=[.!?])\s+/).filter(function(c){return !/bước cuối|Về đầu|bấm Tiếp/.test(c)}).join(' '):D.dan;ve();try{danVua()}catch(e){}}
+function kieuNut(){if(!DAN.length)return;var les=document.querySelector('.les'),k=document.createElement('div');k.className='kd';k.setAttribute('role','group');k.setAttribute('aria-label','Kiểu đọc');
+ [['lien','Đọc liền'],['buoc','Bấm từng bước']].forEach(function(q){var b=document.createElement('button');b.type='button';b.setAttribute('data-kieu',q[0]);b.textContent=q[1];b.addEventListener('click',function(){try{localStorage.setItem('kieu_doc',q[0])}catch(e){}kieuDat(q[0]==='lien')});k.appendChild(b)});
+ les.parentNode.insertBefore(k,les);kieuDat(LIEN);
+ var h=document.createElement('div');h.className='cb';D.muc.forEach(function(m,i){var sv=document.querySelector('#muc-'+(i+1)+' .fig>svg');if(!sv)return;var a=document.createElement('a');a.href='#muc-'+(i+1);var o=document.createElement('div');o.className='o';
+  var c=sv.cloneNode(true);c.removeAttribute('style');c.removeAttribute('role');c.removeAttribute('aria-label');c.setAttribute('aria-hidden','true');[].forEach.call(c.querySelectorAll('*'),function(e){[].slice.call(e.attributes).forEach(function(t){if(t.name.indexOf('data-')===0)e.removeAttribute(t.name)})});o.appendChild(c);a.appendChild(o);
+  var b=document.createElement('b');b.textContent=(i+1)+'. '+m.tieu_de;a.appendChild(b);var t=document.createElement('span');t.className='cau';t.textContent=m.chot;a.appendChild(t);h.appendChild(a)});les.parentNode.insertBefore(h,les)}
 function danGan(o){Object.keys(o.base).forEach(function(k){V[k]=o.base[k]});
  for(var j=0;j<=o.i;j++){var st=o.d[j];Object.keys(st.gan||{}).forEach(function(k){V[k]=st.gan[k]});
   if(st.chon&&o.chon>=0&&st.chon[o.chon].gan&&j<o.i+1)Object.keys(st.chon[o.chon].gan).forEach(function(k){V[k]=st.chon[o.chon].gan[k]})}}
@@ -1614,7 +1691,8 @@ function danVe(o,veLai){var st=o.d[o.i],w=o.w,n=o.d.length;danGan(o);
  if(st.chon){var bs=document.createElement('div');bs.className='btns ui';st.chon.forEach(function(c,ci){var bt=document.createElement('button');bt.type='button';bt.className='btn dan-chon'+(o.chon===ci?' on':'');bt.textContent=c.nhan;
    bt.addEventListener('click',function(){o.chon=ci;noiJP(c.nhan);danVe(o,true)});bs.appendChild(bt)});hq.appendChild(bs);
   if(o.chon>=0){var c=st.chon[o.chon],ph=document.createElement('div');ph.className='dan-ph '+(c.dung?'dung':'sai');var b0=document.createElement('b');b0.textContent=c.dung?'Đúng. ':'Chưa đúng. ';ph.appendChild(b0);chuJP(ph,c.vi_sao);hq.appendChild(ph)}}
- if(o.key)o.key.hidden=o.i<n-1;
+ o.dl.forEach(function(e,j){e.classList.toggle('dang',j===o.i)});
+ if(o.key)o.key.hidden=!LIEN&&o.i<n-1;
  w.querySelector('.dan-lui').classList.toggle('het',o.i===0);w.querySelector('.dan-toi').classList.toggle('het',o.i===n-1);
  w.querySelector('.dan-ve-dau').classList.toggle('het',o.i===0);w.querySelector('.dan-ve-cuoi').classList.toggle('het',o.i===n-1);
  w.querySelector('.dan-toi').textContent=o.i===n-1?'Hết bước':'Tiếp ›';
@@ -1628,16 +1706,19 @@ function danDo(o){var nn=o.w.querySelector('.dan-noi'),th=o.w.querySelector('.da
   ds.forEach(function(ci){o.i=j;o.chon=ci;danVe(o,false);mx=Math.max(mx,th.offsetHeight+hq.offsetHeight+(o.key&&!o.key.hidden?o.key.offsetHeight+14:0))})}
  o.i=i0;o.chon=c0;danVe(o,false);nn.style.minHeight=mx+'px'}
 function danVua(){var th=danThanh(),k=document.documentElement;k.style.setProperty('--dan-tren',th.tren+'px');k.style.setProperty('--dan-duoi',th.duoi+'px');
- DAN.forEach(function(o){if(!o.cum)return;var svs=o.cum.querySelectorAll('.fig>svg');svs.forEach(function(x){x.style.maxHeight=''});
+ DAN.forEach(function(o){if(o.cum)o.cum.querySelectorAll('.fig>svg').forEach(function(x){x.style.maxHeight=''})});lienXep(th);if(LIEN){coDT();return}
+ DAN.forEach(function(o){if(!o.cum)return;var svs=o.cum.querySelectorAll('.fig>svg');
   if(window.innerWidth<=600)return;danDo(o);
   var con=window.innerHeight-th.tren-th.duoi-o.w.offsetHeight-24,cao=0;svs.forEach(function(x){cao=Math.max(cao,x.getBoundingClientRect().height)});
   if(cao>con){var m=Math.max(200,con);svs.forEach(function(x){x.style.maxHeight=m+'px'})}})}
 function danThay(o){if(!o.cum||window.innerWidth<=600)return;var th=danThanh(),r=o.cum.getBoundingClientRect(),cao=window.innerHeight-th.tren-th.duoi;
  if(r.top<th.tren-1||(r.bottom>window.innerHeight-th.duoi+1&&r.height<=cao))window.scrollBy(0,r.top-th.tren);else if(r.height>cao&&r.top>th.tren+1)window.scrollBy(0,r.top-th.tren)}
-window.addEventListener('resize',function(){try{danVua()}catch(e){}});
+/* v1.8.0: iPhone doi chieu cao cua so khi thanh dia chi thu lai luc cuon - chi do lai khi BE RONG doi, neu khong bo cuc nhay giua chung */
+var DV_R=window.innerWidth;window.addEventListener('resize',function(){if(LIEN&&window.innerWidth===DV_R&&window.innerWidth<=1024)return;DV_R=window.innerWidth;try{danVua()}catch(e){}});
 /* dien thoai: be rong toi thieu cua hinh de chu nho nhat van >= 11 px (CSS chi ap duoi 600 px); hinh rong hon khung thi hien goi y keo ngang */
 function coDT(){HINH.forEach(function(x){var mn=99;x.svg.querySelectorAll('text').forEach(function(t){if(t.textContent.trim()){var f=parseFloat(t.getAttribute('font-size')),q=t.closest('svg');if(q!==x.svg)f*=q.width.baseVal.value/q.viewBox.baseVal.width;if(f&&f<mn)mn=f}});
-  if(mn<99)x.svg.style.setProperty('--minw',Math.min(x.h.rong,Math.ceil(x.h.rong*11.5/mn))+'px');
+  /* v1.8.0: giu co chu nho nhat da thay (luc du hinh) - neu khong, buoc an bot chu nho lam hinh doi cao, chu duoi no nhay */
+  mn=x.mnN=Math.min(mn,x.mnN||99);if(mn<99)x.svg.style.setProperty('--minw',Math.min(x.h.rong,Math.ceil(x.h.rong*11.5/mn))+'px');
   var f=x.svg.parentNode;if(!f.querySelector('.goiy')){var g=document.createElement('div');g.className='goiy ui';g.textContent='Kéo ngang trong khung để xem hết hình';f.appendChild(g)}
   f.classList.toggle('tran',x.svg.getBoundingClientRect().width>f.clientWidth+1)})}
 window.addEventListener('resize',function(){try{coDT()}catch(e){}});
@@ -1891,7 +1972,13 @@ if(D.am||D.am_vi){(function(){var bar=document.createElement('div');bar.classNam
  if(document.getElementById('viettat'))them('viettat',null,'Chữ viết tắt trên trang');
  dau('Phần 2 · Kiểm tra');them('kiem',null,NQ+' câu kiểm và kết quả');
  var btn=$('mlbtn');function dong(){ml.classList.remove('mo');btn.setAttribute('aria-expanded','false')}
- btn.addEventListener('click',function(){var mo=ml.classList.toggle('mo');btn.setAttribute('aria-expanded',mo?'true':'false')});
+ /* v1.8.0: man rong thi nut an / hien cot trai (nho lai); man hep, hoac dang mo loi giang duoi 1.600 px, thi mo dang ngan keo nhu truoc */
+ function cot(){return window.innerWidth>=1200&&!(document.body.classList.contains('co-lg')&&window.innerWidth<1600)}
+ function nhan(){var c=cot(),an=document.body.classList.contains('an-ml'),t=c?(an?'Hiện mục lục':'Ẩn mục lục'):'Mục lục';if(btn.textContent!==t)btn.textContent=t;btn.setAttribute('aria-expanded',c?(an?'false':'true'):(ml.classList.contains('mo')?'true':'false'))}
+ try{if(localStorage.getItem('an_ml')==='1')document.body.classList.add('an-ml')}catch(e){}
+ btn.addEventListener('click',function(){if(cot()){ml.classList.remove('mo');var an=document.body.classList.toggle('an-ml');try{localStorage.setItem('an_ml',an?'1':'0')}catch(e){}nhan();return}
+  ml.classList.toggle('mo');nhan()});
+ window.addEventListener('resize',nhan);nhan();try{new MutationObserver(nhan).observe(document.body,{attributes:true,attributeFilter:['class']})}catch(e){}
  ml.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;dong();var m=/^#muc-(\d+)$/.exec(a.getAttribute('href'));if(m&&NGHE&&NGHE.dangPhat())NGHE.chon(+m[1]-1,true)});
  function to(){var y=window.scrollY+120,cur=ds[0];ds.forEach(function(d){if(d.el&&d.el.getBoundingClientRect().top+window.scrollY<=y)cur=d});
   ds.forEach(function(d){d.a.classList.toggle('dang',d===cur)});
@@ -1906,7 +1993,7 @@ function datCo(i){coI=Math.max(0,Math.min(CO_CHU.length-1,i));var k=document.que
  $('coNho').classList.toggle('het',coI===0);$('coLon').classList.toggle('het',coI===CO_CHU.length-1);try{localStorage.setItem('trang_hoc_co2',String(coI))}catch(e){}try{if(DAN.length)danVua()}catch(e){}}
 $('coNho').addEventListener('click',function(){datCo(coI-1)});$('coLon').addEventListener('click',function(){datCo(coI+1)});datCo(coI);
 $('thm').addEventListener('click',function(){var n2=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n2);try{localStorage.setItem('thm',n2)}catch(e){}});
-ve();prog();
+ve();prog();kieuNut();
 /* v1.4.1: do lai cum dan dat khi be rong phan giua doi (an/hien loi giang, doi cua so) va khi font nhung tai xong */
 try{danVua()}catch(e){}
 try{var DV_W=0,DV_T=0,ro=new ResizeObserver(function(es){var w=Math.round(es[0].contentRect.width);if(w===DV_W)return;DV_W=w;clearTimeout(DV_T);DV_T=setTimeout(function(){try{danVua()}catch(e){}},80)});ro.observe($('trang'))}catch(e){}
