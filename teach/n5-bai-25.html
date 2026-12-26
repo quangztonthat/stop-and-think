@@ -249,6 +249,7 @@ body.lien .dan-dau,body.lien .dan-noi{display:none}
 body.lien .dl{display:block}
 body.lien .dan{border:0;background:none;padding:0;margin:0 0 14px}
 .dl-b{border-left:4px solid var(--rule);padding:7px 10px 7px 14px;cursor:pointer;color:var(--ink);font-size:calc(17px*var(--kk,1));line-height:1.55}
+.kd-phim{display:none;margin:6px 0 0;font-size:calc(14px*var(--kk,1));color:var(--muted)}@media(hover:hover) and (pointer:fine){body.lien .kd-phim{display:block}}
 .dl-b.dang{border-left-color:var(--accent-line);background:var(--accent-nhat)}
 .dl-b b.ten{display:block;font-size:calc(14.5px*var(--kk,1));color:var(--accent-chu)}
 .dl-b p{margin:0 0 5px}.dl-b p.lc{margin:0 0 2px 12px}.dl-b summary{cursor:pointer;font-weight:600;padding:4px 0}.dl-b ul{margin:2px 0 4px;padding-left:20px}.dl-b li{margin:3px 0}
@@ -935,13 +936,27 @@ function hinhToi(o,cu){if(!cu)return;var s=o.cum.querySelector('.fig>svg'),f=s.p
 var lienCho=false;function lienCuon(){lienCho=false;if(!LIEN)return;DAN.forEach(function(o){if(!o.cum||!o.cum.classList.contains('ghim'))return;var r=o.cum.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;
   var vach=o.cum.firstElementChild.getBoundingClientRect().bottom+40,j=0;o.dl.forEach(function(e,i){if(e.getBoundingClientRect().top<=vach)j=i});if(o.i!==j){var cu=hinhCu(o);o.i=j;danVe(o,true);hinhToi(o,cu)}})}
 window.addEventListener('scroll',function(){if(!lienCho){lienCho=true;requestAnimationFrame(lienCuon)}},{passive:true});
+/* v1.10.0 (Quang 26-12-2026: "sử dụng phím lên xuống cho nhanh hơn"): dang o mot buoc (da bam vao no) thi phim xuong / len sang buoc ke;
+   het buoc cuoi cua muc thi sang buoc dau muc sau va nguoc lai. Chua bam vao buoc nao, hay bam ra ngoai, thi phim van cuon trang nhu thuong. */
+function lienDua(o,e){var th=danThanh(),tren=th.tren+6,duoi=window.innerHeight-th.duoi-6;
+ if(o.cum&&o.cum.classList.contains('ghim')){window.scrollBy(0,e.getBoundingClientRect().top-th.tren-o.cum.firstElementChild.offsetHeight-14);return}
+ if(e===o.dl[0]&&o.cum){var c=o.cum.getBoundingClientRect(),q=e.getBoundingClientRect();if(q.bottom-c.top<=duoi-tren){if(c.top<tren||q.bottom>duoi)window.scrollBy(0,c.top-tren);return}}
+ var b=e.getBoundingClientRect();if(b.top<tren||b.height>duoi-tren)window.scrollBy(0,b.top-tren);else if(b.bottom>duoi)window.scrollBy(0,b.bottom-duoi);
+ /* hinh ben trai chi dung yen trong muc cua no: buoc cuoi muc ma dat sat mep tren thi hinh bi day khuat -> ha xuong cho thay du ca hai */
+ if(o.trai){var thieu=tren+o.trai.offsetHeight-o.cum.getBoundingClientRect().bottom;if(thieu>0)window.scrollBy(0,-Math.min(thieu,Math.max(0,duoi-e.getBoundingClientRect().bottom)))}}
+document.addEventListener('keydown',function(ev){var d=ev.key==='ArrowDown'?1:ev.key==='ArrowUp'?-1:0;if(!d||!LIEN||ev.ctrlKey||ev.altKey||ev.metaKey||ev.shiftKey||ev.defaultPrevented)return;
+ var a=document.activeElement,e=a&&a.closest?a.closest('.dl-b'):null;if(!e)return;var ds=[];DAN.forEach(function(o){(o.dl||[]).forEach(function(x){ds.push([o,x])})});
+ var i=ds.findIndex(function(x){return x[1]===e});if(i<0)return;var r=e.getBoundingClientRect(),th=danThanh(),duoi=window.innerHeight-th.duoi,cum=ds[i][0].cum,con=duoi-th.tren-(cum&&cum.classList.contains('ghim')?cum.firstElementChild.offsetHeight+14:0);
+ /* buoc dai hon man hinh: cuon het chu cua no da roi moi sang buoc */
+ if(d>0&&r.bottom>duoi+4&&r.height>con){ev.preventDefault();window.scrollBy(0,Math.min(con*0.6,r.bottom-duoi));return}
+ var n=ds[i+d];if(!n)return;ev.preventDefault();n[1].focus({preventScroll:true});lienDua(n[0],n[1])});
 function kieuDat(l){LIEN=l;document.body.classList.toggle('lien',l);DAN.forEach(function(o){o.i=o.d.length-1;if(o.key)(l?o.dlHop:o.w.querySelector('.dan-noi')).appendChild(o.key);danVe(o,false)});
  [].forEach.call(document.querySelectorAll('.kd button'),function(b){b.setAttribute('aria-pressed',String((b.getAttribute('data-kieu')==='lien')===l))});
  /* cau huong dan 'bam Tiep' trong loi dan chi dung cho kieu bam tung buoc */
  var le=document.querySelector('.part>.lead');if(le)le.textContent=l?String(D.dan||'').split(/(?<=[.!?])\s+/).filter(function(c){return !/bước cuối|Về đầu|bấm Tiếp/.test(c)}).join(' '):D.dan;ve();try{danVua()}catch(e){}}
 function kieuNut(){if(!DAN.length)return;var les=document.querySelector('.les'),k=document.createElement('div');k.className='kd';k.setAttribute('role','group');k.setAttribute('aria-label','Kiểu đọc');
  [['lien','Đọc liền'],['buoc','Bấm từng bước']].forEach(function(q){var b=document.createElement('button');b.type='button';b.setAttribute('data-kieu',q[0]);b.textContent=q[1];b.addEventListener('click',function(){try{localStorage.setItem('kieu_doc',q[0])}catch(e){}kieuDat(q[0]==='lien')});k.appendChild(b)});
- les.parentNode.insertBefore(k,les);kieuDat(LIEN);
+ var gy=document.createElement('span');gy.className='kd-phim';gy.textContent='Bấm vào một bước, rồi dùng phím ↑ ↓ để sang bước khác.';les.parentNode.insertBefore(k,les);les.parentNode.insertBefore(gy,les);kieuDat(LIEN);
  var h=document.createElement('div');h.className='cb';D.muc.forEach(function(m,i){var sv=document.querySelector('#muc-'+(i+1)+' .fig>svg');if(!sv)return;var a=document.createElement('a');a.href='#muc-'+(i+1);var o=document.createElement('div');o.className='o';
   var c=sv.cloneNode(true);c.removeAttribute('style');c.removeAttribute('role');c.removeAttribute('aria-label');c.setAttribute('aria-hidden','true');[].forEach.call(c.querySelectorAll('*'),function(e){[].slice.call(e.attributes).forEach(function(t){if(t.name.indexOf('data-')===0)e.removeAttribute(t.name)})});o.appendChild(c);a.appendChild(o);
   var b=document.createElement('b');b.textContent=(i+1)+'. '+m.tieu_de;a.appendChild(b);var t=document.createElement('span');t.className='cau';t.textContent=m.chot;a.appendChild(t);h.appendChild(a)});les.parentNode.insertBefore(h,les)}
